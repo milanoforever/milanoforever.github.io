@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuotaDesk — Official Pages</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #ff7a00;
+      --border: rgba(0, 0, 0, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: rgba(255, 255, 255, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(255, 122, 0, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    p.lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: rgba(127, 127, 127, 0.14);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    a.tile {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    a.tile:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .tile strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .tile span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="badge">macOS 14+ · iOS/iPadOS 17+</div>
+      <h1>QuotaDesk</h1>
+      <p class="lead">
+        QuotaDesk 是一款用 SwiftUI 编写的仪表盘应用，集中显示你的 AI 订阅账号还剩多少额度，让你在触达上限之前心中有数。即将登陆 App Store。<br />
+        QuotaDesk is a SwiftUI dashboard app that shows how much quota remains on your AI subscription accounts, so you know before you hit a limit. Coming soon to the App Store.
+      </p>
+
+      <h2>支持的服务 / Supported accounts</h2>
+      <p>
+        ChatGPT/Codex、Claude、Cursor（应用内网页登录）、MiniMax、Kimi Code、Z.ai/GLM（订阅密钥），以及通过 macOS 本地 <code>agy</code> 命令行工具接入的 Antigravity。<br />
+        ChatGPT/Codex, Claude, Cursor (in-app web sign-in), MiniMax, Kimi Code, Z.ai/GLM (subscription key), and Antigravity through the local <code>agy</code> command-line tool on macOS.
+      </p>
+
+      <h2>主要功能 / Features</h2>
+      <ul>
+        <li>
+          多个账号集中在同一个仪表盘；每个额度窗口显示剩余百分比与重置倒计时。<br />
+          Multiple accounts in one dashboard, with the remaining percentage and reset countdown for each quota window.
+        </li>
+        <li>
+          本地用量历史记录：免费 7 天，一次性买断后 30 天。<br />
+          Local usage history: 7 days free, 30 days with a one-time unlock.
+        </li>
+        <li>
+          额度不足时发送通知；可按所选间隔自动刷新，也可手动刷新。<br />
+          Low-quota notifications; refresh automatically at a chosen interval, or manually.
+        </li>
+        <li>
+          macOS 菜单栏项目，显示剩余量最低的额度。<br />
+          A menu bar item on macOS showing the lowest remaining quota.
+        </li>
+        <li>
+          小组件——macOS 桌面与通知中心：订阅额度、最紧张；iOS 主屏幕与锁屏：以上两个，另加锁屏倒计时。<br />
+          Widgets — macOS desktop and Notification Center: Subscription quota and Tightest quota; iOS Home Screen and Lock Screen: those two plus Reset countdown.
+        </li>
+        <li>
+          简体中文与英文界面。<br />
+          Simplified Chinese and English interface.
+        </li>
+      </ul>
+
+      <h2>一次性买断 / One-time purchase</h2>
+      <p>
+        通过一次性买断（非消耗型应用内购买）解锁 30 天历史记录、跨账号对比、按账号设置提醒阈值与刷新间隔，以及 CSV 导出。<br />
+        A one-time purchase (non-consumable in-app purchase) unlocks 30-day history, cross-account comparison, per-account alert thresholds and refresh intervals, and CSV export.
+      </p>
+
+      <div class="links">
+        <a class="tile" href="./privacy.html">
+          <strong>隐私政策 / Privacy Policy</strong>
+          <span>无服务器、零追踪，账号数据只保存在你的设备上</span>
+        </a>
+        <a class="tile" href="./support.html">
+          <strong>技术支持 / Support</strong>
+          <span>常见问题、平台要求与问题反馈入口</span>
+        </a>
+      </div>
+    </section>
+    <footer>© 2026 QuotaDesk · lijason1121</footer>
+  </main>
+</body>
+</html>

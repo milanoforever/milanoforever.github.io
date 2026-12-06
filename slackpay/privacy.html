@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlackPay 隐私政策 / Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #ff7a00;
+      --border: rgba(0, 0, 0, 0.08);
+      --pill-bg: rgba(255, 122, 0, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: rgba(255, 255, 255, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 36px 20px 60px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--pill-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: rgba(127, 127, 127, 0.14);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    a { color: var(--accent); }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <a href="./">← SlackPay</a>
+      <a href="./support.html">技术支持 / Support →</a>
+    </nav>
+
+    <article class="card">
+      <div class="badge">简体中文</div>
+      <h1>SlackPay（带薪摸鱼）隐私政策</h1>
+      <p class="meta">生效日期：2026-12-03 · 适用平台：macOS</p>
+
+      <h2>1. 核心承诺：100% 本地计算，零数据收集</h2>
+      <p>
+        SlackPay 非常重视你的隐私。<strong>本应用不收集、不追踪、不上传、不出售也不与任何第三方共享你的任何个人数据或使用行为数据。</strong>
+        你设置的薪资参数、监控规则、每日统计记录以及生成的分享海报均 <strong>100% 在你的本地 Mac 上完成计算与存储</strong>。
+      </p>
+
+      <h2>2. 本地数据存储</h2>
+      <ul>
+        <li>应用配置（如薪资模式、工作时段、语言与预算阈值）保存在 macOS 本地 <code>UserDefaults</code> 中。</li>
+        <li>每日摸鱼记录与自定义规则保存在本机应用数据目录（<code>Application Support/SlackPay/SlackPay.store</code>）。</li>
+        <li>本应用未集成任何第三方统计 SDK、广告 SDK 或远程崩溃上报服务。</li>
+      </ul>
+
+      <h2>3. 浏览器自动化权限（AppleEvents）说明</h2>
+      <p>
+        仅当你主动添加“网站域名监控规则”（Pro 功能）时，macOS 会向你请求针对受支持浏览器（Safari、Google Chrome、Arc、Microsoft Edge、Brave）的自动化授权。
+      </p>
+      <ul>
+        <li>SlackPay 仅在本地读取前台浏览器当前活跃标签页的<strong>域名</strong>，用于与你手动设置的规则比对并计时。</li>
+        <li>本应用<strong>不会</strong>记录你的完整浏览历史、页面内容或表单信息，更不会联网上传任何网址数据。</li>
+        <li>你可以随时在 <code>系统设置 → 隐私与安全性 → 自动化</code> 中撤销该授权。</li>
+      </ul>
+
+      <h2>4. 应用内购买（In-App Purchases）</h2>
+      <p>
+        SlackPay Pro 的购买、收据验证与“恢复购买”完全通过 Apple 官方 <strong>StoreKit 2</strong> 在设备与 App Store 之间处理。本应用不会接触或存储你的支付方式与账单信息。
+      </p>
+
+      <h2>5. 数据删除</h2>
+      <p>
+        所有数据均由你自己完全掌控。你可以随时在应用内修改或删除规则，或通过卸载本应用及清理本地应用支持目录彻底删除全部数据。
+      </p>
+
+      <h2>6. 联系我们</h2>
+      <p>
+        如对本隐私政策有任何疑问，请通过
+        <a href="https://github.com/lijason1121/lijason1121.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>
+        或访问 <a href="./support.html">技术支持页面</a> 联系开发者。
+      </p>
+    </article>
+
+    <article class="card" lang="en">
+      <div class="badge">English</div>
+      <h1>SlackPay Privacy Policy</h1>
+      <p class="meta">Effective Date: December 3, 2026 · Platform: macOS</p>
+
+      <h2>1. Core Commitment: 100% Local Processing, Zero Data Collection</h2>
+      <p>
+        Your privacy matters. <strong>SlackPay does not collect, track, transmit, sell, or share any personal information, usage analytics, or browsing data.</strong>
+        All salary calculations, distraction rules, daily statistics, and exported posters are processed and stored <strong>100% locally on your Mac</strong>.
+      </p>
+
+      <h2>2. Local Storage</h2>
+      <ul>
+        <li>App preferences (salary settings, work schedule, language, and daily limits) are stored locally in macOS <code>UserDefaults</code>.</li>
+        <li>Custom rules and daily records are stored locally in the app's data directory (<code>Application Support/SlackPay/SlackPay.store</code>).</li>
+        <li>SlackPay contains no third-party analytics, advertising SDKs, or telemetry trackers.</li>
+      </ul>
+
+      <h2>3. Browser Automation Permission (AppleEvents)</h2>
+      <p>
+        Only if you explicitly configure website domain rules (Pro feature), macOS will ask for Automation permission for supported browsers (Safari, Google Chrome, Arc, Microsoft Edge, Brave).
+      </p>
+      <ul>
+        <li>SlackPay reads only the <strong>domain</strong> of the active foreground browser tab locally to match against your user-defined rules.</li>
+        <li>Full browsing history, page contents, and URLs are never transmitted over the network or shared with any server.</li>
+        <li>You can revoke this permission at any time in <code>System Settings → Privacy &amp; Security → Automation</code>.</li>
+      </ul>
+
+      <h2>4. In-App Purchases</h2>
+      <p>
+        All purchases and purchase restorations are handled directly by Apple via <strong>StoreKit 2</strong>. SlackPay never accesses or stores your payment details.
+      </p>
+
+      <h2>5. Data Deletion</h2>
+      <p>
+        Because all data resides exclusively on your device, you can remove rules inside the app or delete all data at any time by uninstalling SlackPay and removing its local Application Support directory.
+      </p>
+
+      <h2>6. Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy, please open an issue on
+        <a href="https://github.com/lijason1121/lijason1121.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>
+        or visit the <a href="./support.html">Support Page</a>.
+      </p>
+    </article>
+
+    <footer>© 2026 SlackPay · lijason1121</footer>
+  </main>
+</body>
+</html>
