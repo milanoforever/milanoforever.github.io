@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuotaDesk 隐私政策 / Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #ff7a00;
+      --border: rgba(0, 0, 0, 0.08);
+      --pill-bg: rgba(255, 122, 0, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: rgba(255, 255, 255, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 36px 20px 60px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--pill-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: rgba(127, 127, 127, 0.14);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    a { color: var(--accent); }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <a href="./">← QuotaDesk</a>
+      <a href="./support.html">技术支持 / Support →</a>
+    </nav>
+
+    <article class="card">
+      <div class="badge">简体中文</div>
+      <h1>QuotaDesk 隐私政策</h1>
+      <p class="meta">生效日期：2026-12-05 · 适用平台：macOS、iOS/iPadOS</p>
+
+      <h2>1. 核心承诺：无服务器，零数据收集</h2>
+      <p>
+        QuotaDesk 重视你的隐私。<strong>本应用没有服务器，不进行任何分析、追踪或广告，也不包含任何第三方 SDK。</strong>
+        开发者无法看到你的任何账号数据。本应用不收集、不上传你的姓名、电子邮件地址、位置、通讯录、照片或任何标识符。
+      </p>
+
+      <h2>2. 账号登录与本地数据存储</h2>
+      <ul>
+        <li>账号登录在应用内<strong>隔离的网页视图</strong>中完成，登录状态只保存在你的设备上。</li>
+        <li>订阅密钥 保存在设备的钥匙串（<code>Keychain</code>）中。</li>
+        <li>用量快照与历史记录保存在设备本地。</li>
+        <li>小组件通过设备上的 <code>App Group</code> 容器读取本地快照。</li>
+      </ul>
+
+      <h2>3. Antigravity 文件夹访问说明（macOS）</h2>
+      <p>
+        在 macOS 上，Antigravity 功能会请求你通过系统文件选择器选取 <code>~/.gemini/antigravity-cli</code> 文件夹，此请求只出现一次。
+      </p>
+      <ul>
+        <li>只有在获得你的明确授权后，应用才会读写该文件夹中的 <code>settings.json</code>，且只涉及其中的 <code>statusLine</code> 条目。</li>
+        <li>应用的采集器将额度百分比、重置时间、采集时间与套餐名称写入应用自己的沙盒容器。</li>
+        <li>你可以随时关闭该功能。</li>
+      </ul>
+
+      <h2>4. Required Reason API 说明</h2>
+      <ul>
+        <li><code>UserDefaults</code>：仅用于保存应用偏好设置（理由代码 CA92.1）。</li>
+        <li>文件时间戳：用于检测本地采集器快照何时发生变化（理由代码 C617.1）。</li>
+      </ul>
+
+      <h2>5. 应用内购买（In-App Purchases）</h2>
+      <p>
+        购买由 Apple 通过 <strong>StoreKit</strong> 处理，购买过程适用 Apple 自己的隐私政策。
+      </p>
+
+      <h2>6. 数据删除</h2>
+      <p>
+        所有数据均保存在你的设备上，由你自己掌控。
+      </p>
+      <ul>
+        <li>在应用内移除某个账号，会删除该账号的登录状态或订阅密钥，以及它的历史记录。</li>
+        <li>卸载应用会删除其余的本地数据。</li>
+        <li>关闭 Antigravity 采集器后，应用会恢复 <code>settings.json</code> 中原先的 <code>statusLine</code> 配置。</li>
+      </ul>
+
+      <h2>7. 联系我们</h2>
+      <p>
+        如对本隐私政策有任何疑问，请通过
+        <a href="https://github.com/lijason1121/lijason1121.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>
+        或访问 <a href="./support.html">技术支持页面</a> 联系开发者。
+      </p>
+    </article>
+
+    <article class="card" lang="en">
+      <div class="badge">English</div>
+      <h1>QuotaDesk Privacy Policy</h1>
+      <p class="meta">Effective Date: December 5, 2026 · Platform: macOS, iOS/iPadOS</p>
+
+      <h2>1. Core Commitment: No Server, Zero Data Collection</h2>
+      <p>
+        Your privacy matters. <strong>QuotaDesk has no server and does no analytics, tracking, or advertising. It contains no third-party SDKs.</strong>
+        The developer cannot see any of your account data. The app does not collect or upload your name, email address, location, contacts, photos, or any identifiers.
+      </p>
+
+      <h2>2. Account Sign-In and Local Storage</h2>
+      <ul>
+        <li>Account sign-in happens in an <strong>isolated in-app browser view</strong>; the login state stays on your device.</li>
+        <li>Subscription keys are stored in the device <code>Keychain</code>.</li>
+        <li>Usage snapshots and history are stored locally on the device.</li>
+        <li>Widgets read a local snapshot through an <code>App Group</code> container on the device.</li>
+      </ul>
+
+      <h2>3. Antigravity Folder Access (macOS)</h2>
+      <p>
+        On macOS, the Antigravity feature asks you once to pick the <code>~/.gemini/antigravity-cli</code> folder through the system file picker.
+      </p>
+      <ul>
+        <li>Only with that explicit grant does the app read or write <code>settings.json</code> in that folder, and only the <code>statusLine</code> entry.</li>
+        <li>The app's collector writes quota percentages, reset times, capture time, and plan name into the app's own sandbox container.</li>
+        <li>You can disable this at any time.</li>
+      </ul>
+
+      <h2>4. Required Reason APIs</h2>
+      <ul>
+        <li><code>UserDefaults</code>: app preferences only (reason code CA92.1).</li>
+        <li>File timestamps: to detect when the local collector snapshot changes (reason code C617.1).</li>
+      </ul>
+
+      <h2>5. In-App Purchases</h2>
+      <p>
+        Purchases are processed by Apple via <strong>StoreKit</strong>; Apple's own privacy policy applies to the purchase.
+      </p>
+
+      <h2>6. Data Deletion</h2>
+      <p>
+        All data stays on your device and is under your control.
+      </p>
+      <ul>
+        <li>Remove an account inside the app to delete its login state or key, along with its history.</li>
+        <li>Uninstalling the app removes the remaining local data.</li>
+        <li>Disabling the Antigravity collector restores the previous <code>statusLine</code> configuration in <code>settings.json</code>.</li>
+      </ul>
+
+      <h2>7. Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy, please open an issue on
+        <a href="https://github.com/lijason1121/lijason1121.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>
+        or visit the <a href="./support.html">Support Page</a>.
+      </p>
+    </article>
+
+    <footer>© 2026 QuotaDesk · lijason1121</footer>
+  </main>
+</body>
+</html>

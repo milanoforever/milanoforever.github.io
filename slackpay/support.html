@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlackPay 技术支持 / Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #ff7a00;
+      --border: rgba(0, 0, 0, 0.08);
+      --pill-bg: rgba(255, 122, 0, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: rgba(255, 255, 255, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 36px 20px 60px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--pill-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+    p.lead { color: var(--muted); margin: 0 0 20px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .btn:hover { opacity: 0.92; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .faq-item { margin-bottom: 16px; }
+    .faq-item strong { display: block; margin-bottom: 4px; }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 14px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: rgba(127, 127, 127, 0.14);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <a href="./">← SlackPay</a>
+      <a href="./privacy.html">隐私政策 / Privacy Policy →</a>
+    </nav>
+
+    <section class="card">
+      <div class="badge">Technical Support · macOS 14.0+</div>
+      <h1>SlackPay 技术支持 / Support</h1>
+      <p class="lead">
+        遇到使用问题、购买恢复异常或有功能建议？欢迎通过下方入口提交反馈，我们会尽快回复。<br />
+        Need help with SlackPay, purchase restoration, or permissions? Reach out via GitHub Issues below.
+      </p>
+      <a class="btn" href="https://github.com/lijason1121/lijason1121.github.io/issues/new?title=%5BSlackPay%5D%20" target="_blank" rel="noopener">
+        提交问题反馈 / Submit an Issue
+      </a>
+
+      <h2>常见问题（FAQ）</h2>
+
+      <div class="faq-item">
+        <strong>1. 换机或重装后如何恢复 SlackPay Pro？ / How do I restore my Pro purchase?</strong>
+        <p>
+          打开 SlackPay 的「设置」或升级弹窗，点击底部的「恢复购买 / Restore Purchases」，登录原购买使用的 Apple ID 即可自动恢复（由 Apple StoreKit 2 处理，不会重复扣费）。<br />
+          Open Settings or the upgrade sheet and click <em>Restore Purchases</em> using the same Apple ID.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>2. 为什么会请求浏览器自动化权限？ / Why does SlackPay request browser Automation permission?</strong>
+        <p>
+          仅在使用 Pro 版的“网站域名规则”时，SlackPay 需要读取前台浏览器当前活跃标签页的域名（支持 Safari、Chrome、Arc、Edge、Brave）。所有计算 100% 在本地完成，绝不上传。你可以在 <code>系统设置 → 隐私与安全性 → 自动化</code> 随时开启或关闭。<br />
+          Required only for optional Pro website domain tracking (Safari, Chrome, Arc, Edge, Brave). All matching runs 100% locally. Manage anytime in <code>System Settings → Privacy &amp; Security → Automation</code>.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>3. 如何开启或关闭开机自动启动？ / How do I toggle Launch at Login?</strong>
+        <p>
+          打开 SlackPay「设置 → 通用」，切换「开机自动启动 / Launch at Login」开关即可；也可在 macOS <code>系统设置 → 通用 → 登录项</code> 中管理。<br />
+          Toggle <em>Launch at Login</em> in SlackPay Settings → General, or manage it in macOS <code>System Settings → General → Login Items</code>.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>4. 我的薪资与统计数据会上传到云端吗？ / Is my salary or usage data uploaded?</strong>
+        <p>
+          不会。所有薪资设置、监控规则和历史记录均 100% 存储在你的本地 Mac 上。详情请参阅 <a href="./privacy.html">隐私政策 / Privacy Policy</a>。<br />
+          No. Everything stays 100% local on your Mac. See our <a href="./privacy.html">Privacy Policy</a> for details.
+        </p>
+      </div>
+    </section>
+
+    <footer>© 2026 SlackPay · lijason1121</footer>
+  </main>
+</body>
+</html>

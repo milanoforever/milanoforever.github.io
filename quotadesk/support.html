@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuotaDesk 技术支持 / Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #ff7a00;
+      --border: rgba(0, 0, 0, 0.08);
+      --pill-bg: rgba(255, 122, 0, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: rgba(255, 255, 255, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 36px 20px 60px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--pill-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+    p.lead { color: var(--muted); margin: 0 0 20px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .btn:hover { opacity: 0.92; }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .faq-item { margin-bottom: 16px; }
+    .faq-item strong { display: block; margin-bottom: 4px; }
+    .faq-item p { margin: 0; color: var(--muted); font-size: 14px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: rgba(127, 127, 127, 0.14);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <a href="./">← QuotaDesk</a>
+      <a href="./privacy.html">隐私政策 / Privacy Policy →</a>
+    </nav>
+
+    <section class="card">
+      <div class="badge">Technical Support · macOS 14+ · iOS/iPadOS 17+</div>
+      <h1>QuotaDesk 技术支持 / Support</h1>
+      <p class="lead">
+        遇到使用问题、购买恢复异常或有功能建议？欢迎通过下方入口提交反馈，我们会尽快回复。<br />
+        Need help with QuotaDesk, purchase restoration, or a feature request? Reach out via GitHub Issues below.
+      </p>
+      <a class="btn" href="https://github.com/lijason1121/lijason1121.github.io/issues/new?title=%5BQuotaDesk%5D%20" target="_blank" rel="noopener">
+        提交问题反馈 / Submit an Issue
+      </a>
+
+      <h2>常见问题（FAQ）</h2>
+
+      <div class="faq-item">
+        <strong>1. 额度检查失败怎么办？ / What if a quota check fails?</strong>
+        <p>
+          打开账号菜单重新登录（或更新订阅密钥）。服务商的网页界面可能会变化。<br />
+          Open the account menu and sign in again, or update the subscription key. Web interfaces of the providers can change.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>2. 为什么有些账号在 iOS 上不会后台刷新？ / Why don't some accounts refresh in the background on iOS?</strong>
+        <p>
+          在 iOS 上，只有使用订阅密钥 的账号会在后台刷新；其他账号需要在应用位于前台时刷新。<br />
+          On iOS, only accounts that use a subscription key refresh in the background. Other accounts refresh while the app is in the foreground.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>3. 小组件显示的数据不是最新的怎么办？ / What if a widget shows stale data?</strong>
+        <p>
+          打开 QuotaDesk 刷新一次即可。小组件显示的是最近一次的快照。<br />
+          Open QuotaDesk to refresh. Widgets display the most recent snapshot.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>4. Antigravity 采集没有显示任何数据怎么办？ / What if Antigravity collection shows nothing?</strong>
+        <p>
+          在「采集设置」中启用采集，并选取 <code>~/.gemini/antigravity-cli</code> 文件夹。状态栏命令（<code>statusLine</code>）需要 Mac 上安装了 <code>python3</code>（随 Xcode 或 Command Line Tools 提供）。<br />
+          Enable it from Collector settings and pick the <code>~/.gemini/antigravity-cli</code> folder. The status line command needs <code>python3</code> on the Mac (comes with Xcode or Command Line Tools).
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>5. 购买记录找不到怎么办？ / What if a purchase is missing?</strong>
+        <p>
+          在应用中使用「恢复购买 / Restore purchases」即可。<br />
+          Use <em>Restore purchases</em> in the app.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <strong>6. QuotaDesk 支持哪些系统？ / Which systems does QuotaDesk support?</strong>
+        <p>
+          macOS 14+，iOS/iPadOS 17+。Antigravity 采集功能仅在 macOS 上提供。<br />
+          macOS 14+ and iOS/iPadOS 17+. The Antigravity feature is available on macOS only.
+        </p>
+      </div>
+    </section>
+
+    <footer>© 2026 QuotaDesk · lijason1121</footer>
+  </main>
+</body>
+</html>
