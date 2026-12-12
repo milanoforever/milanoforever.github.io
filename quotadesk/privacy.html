@@ -11,7 +11,7 @@
       --card: #ffffff;
       --text: #1d1d1f;
       --muted: #6e6e73;
-      --accent: #ff7a00;
+      --accent: #a64800;
       --border: rgba(0, 0, 0, 0.08);
       --pill-bg: rgba(255, 122, 0, 0.12);
     }
@@ -21,6 +21,7 @@
         --card: #1c1c1e;
         --text: #f5f5f7;
         --muted: #a1a1a6;
+        --accent: #ff9d50;
         --border: rgba(255, 255, 255, 0.12);
       }
     }
@@ -33,7 +34,7 @@
       line-height: 1.7;
       padding: 36px 20px 60px;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
+    .wrap { max-width: 780px; margin: 0 auto; overflow-wrap: anywhere; }
     nav {
       display: flex;
       justify-content: space-between;
@@ -54,6 +55,7 @@
       padding: 32px;
       margin-bottom: 20px;
     }
+    .switch { float: right; padding: 4px 0 8px; font-size: 14px; }
     .badge {
       display: inline-block;
       font-size: 12px;
@@ -64,7 +66,7 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+    h1 { clear: both; margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
     .meta { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
     h2 {
       font-size: 18px;
@@ -83,6 +85,12 @@
       border-radius: 6px;
     }
     a { color: var(--accent); }
+    summary { color: var(--accent); cursor: pointer; }
+    @media (max-width: 520px) {
+      body { padding: 20px 12px 32px; }
+      .card { padding: 18px; }
+      h1 { font-size: 23px; }
+    }
     footer {
       text-align: center;
       font-size: 12px;
@@ -98,120 +106,92 @@
       <a href="./support.html">技术支持 / Support →</a>
     </nav>
 
-    <article class="card">
-      <div class="badge">简体中文</div>
+    <article class="card" id="zh-Hans">
+      <div class="badge">简体中文</div> <a class="switch" href="#en" lang="en">Read in English</a>
       <h1>QuotaDesk 隐私政策</h1>
-      <p class="meta">更新日期：2026-12-12 · 适用平台：macOS、iOS/iPadOS</p>
+      <p class="meta">2026 年 12 月 12 日更新 · iPhone、Mac 和小组件</p>
 
-      <h2>1. 核心承诺：无服务器，零数据收集</h2>
-      <p>
-        QuotaDesk 重视你的隐私。<strong>本应用没有服务器，不进行任何分析、追踪或广告，也不包含任何第三方 SDK。</strong>
-        开发者无法看到你的任何账号数据。本应用不收集、不上传你的姓名、电子邮件地址、位置、通讯录、照片或任何标识符。
-      </p>
+      <p><strong>开发者不通过 QuotaDesk 收集你的个人数据。</strong>你无需注册 QuotaDesk 账号。登录和额度查询由设备直接连接你选择的服务商。开发者没有接收这些请求的服务器，无法通过应用查看你的凭证或用量历史。</p>
+      <p>QuotaDesk 不展示广告，不使用第三方分析或广告 SDK，也不追踪你的跨应用活动。额度查询不会发送提示词或读取聊天内容。</p>
 
-      <h2>2. 账号登录与本地数据存储</h2>
+      <h2>1. 哪些信息会发给服务商？</h2>
       <ul>
-        <li>账号登录在应用内<strong>隔离的网页视图</strong>中完成，登录状态只保存在你的设备上。</li>
-        <li>订阅密钥 保存在设备的钥匙串（<code>Keychain</code>）中。</li>
-        <li>用量快照与历史记录保存在设备本地。</li>
-        <li>小组件通过设备上的 <code>App Group</code> 容器读取本地快照。</li>
+        <li><strong>网页登录。</strong>使用 ChatGPT（Codex）、Claude 或 Cursor 时，应用在独立的网页环境中打开服务商的登录页。每个账号的会话由本机 WebKit 分开保存。查询时，相应服务商会收到登录凭证（例如 Cookie 或令牌），以及必要的账号或工作区标识。</li>
+        <li><strong>订阅密钥。</strong>使用 MiniMax、Kimi Code 或 Z.ai / GLM 时，密钥保存在本机钥匙串，不通过 iCloud 钥匙串同步。每次查询都会通过 HTTPS 把密钥发给你选定的服务商和地区对应的接口。</li>
       </ul>
+      <p>服务商会收到请求，并可能按各自的隐私政策处理 IP 地址、访问时间、设备信息和安全日志。登录网页也可能使用 Cookie。若你通过其他身份服务登录，该服务也会按其政策处理登录信息。</p>
+      <p>可查询账号默认每 5 分钟刷新一次。Mac 在应用运行时可以刷新。iPhone 在前台按所选间隔刷新，后台仅刷新密钥账号，时间由 iOS 安排。要停止定时查询，请在设置中选择「只手动刷新」。如果曾为某个账号单独设定间隔，也请将该账号改为手动刷新。</p>
 
-      <h2>3. Antigravity 额度导入（macOS）</h2>
-      <p>
-        你可以通过「快捷指令」把 <code>agy usage --json</code> 的输出传给 QuotaDesk，也可以点击「从剪贴板导入」或用系统文件选择器选取一个 JSON 文件。
-      </p>
-      <ul>
-        <li>QuotaDesk 不执行终端命令，不读取 agy 的登录凭据或配置目录。命令由你在终端或自己配置的快捷指令中运行。</li>
-        <li>应用仅在你点击导入时读取剪贴板，只在导入期间读取所选文件，不保留文件访问权限。</li>
-        <li>输出在本机解析。应用只保存额度窗口及百分比、重置时间和导入时间，不保存原始 JSON、会话标识或说明文本。</li>
-      </ul>
+      <h2>2. 设备上保存哪些数据？</h2>
+      <p>账号备注、本地账号标识、服务和地区、套餐、额度窗口、用量、重置时间和采样时间保存在本机。应用偏好包括语言、显示方式、提醒和刷新设置。每台设备单独管理这些记录。</p>
+      <p>每次成功保存新用量时，应用按该账号最新采样时间向前保留 30 天的历史。停止更新后，旧记录可能保留更久。免费版可查看最近 7 天，买断后可查看最近 30 天。若本地数据损坏，应用可能在设备上另存一份恢复备份。</p>
+      <p>小组件通过本机共享容器读取最近的额度快照。开启通知后，提醒由设备根据用量变化生成。小组件和通知可能在锁屏上显示账号备注、额度和重置时间。你可以移除小组件，或在系统设置中关闭通知和锁屏预览。</p>
 
-      <h2>4. Required Reason API 说明</h2>
-      <ul>
-        <li><code>UserDefaults</code>：仅用于保存应用偏好设置（理由代码 CA92.1）。</li>
-        <li>导入时读取你所选 JSON 文件的修改时间，防止旧文件覆盖较新的额度记录（理由代码 3B52.1）。</li>
-      </ul>
+      <h2>3. 导入和导出</h2>
+      <p>在 Mac 上，你可以用「快捷指令」、剪贴板或文件导入 Antigravity 的 <code>agy usage --json</code> 输出。命令由你或你的快捷指令运行。QuotaDesk 不执行命令，也不访问 agy 登录凭据或配置目录。快捷指令通过本地账号名称和标识选择导入目标。</p>
+      <p>应用只在你选择从剪贴板导入时读取剪贴板。导入文件时，应用仅临时访问你选择的文件，并检查修改时间以防旧数据覆盖新记录。解析在本机完成，只将支持的额度窗口、百分比、重置时间和导入时间写入用量历史，不保存原始 JSON。</p>
+      <p>导出的 CSV 包含本地账号标识、账号备注、服务名称、额度窗口、用量比例及相关时间，不含登录凭证。文件保存到你选择的位置，可能由所选的云盘服务同步。分享前请检查内容。</p>
 
-      <h2>5. 应用内购买（In-App Purchases）</h2>
-      <p>
-        购买由 Apple 通过 <strong>StoreKit</strong> 处理，购买过程适用 Apple 自己的隐私政策。
-      </p>
+      <details>
+        <summary>系统 API 用途说明</summary>
+        <p>应用通过 UserDefaults 保存偏好设置（CA92.1），并读取你选择的 JSON 文件的修改时间以识别旧记录（3B52.1）。</p>
+      </details>
 
-      <h2>6. 数据删除</h2>
-      <p>
-        所有数据均保存在你的设备上，由你自己掌控。
-      </p>
-      <ul>
-        <li>在应用内移除某个账号，会删除该账号的登录状态或订阅密钥，以及它的历史记录。</li>
-        <li>卸载应用会删除其余的本地数据。</li>
-        <li>移除 Antigravity 账号后，原快捷指令不能再写入该账号。请自行管理快捷指令、源文件和旧版状态栏配置。详见<a href="support.html#antigravity">导入与迁移说明</a>。</li>
-      </ul>
+      <h2>4. 购买与恢复</h2>
+      <p>Apple 通过 StoreKit 处理一次性购买和恢复。QuotaDesk 在设备上验证交易来解锁功能，开发者不会通过应用获得你的付款资料。Apple 对交易及系统诊断数据的处理遵循 <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>。</p>
 
-      <h2>7. 联系我们</h2>
-      <p>
-        如对本隐私政策有任何疑问，请通过
-        <a href="https://github.com/lijason1121/lijason1121.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>
-        或访问 <a href="./support.html">技术支持页面</a> 联系开发者。
-      </p>
+      <h2>5. 如何断开连接和删除数据？</h2>
+      <p>在账号菜单选择「移除账号」，即可停止该账号的后续查询，并从当前看板和历史中移除其记录和单独设置。应用会尝试清理对应的网页会话或钥匙串密钥。如清理失败，应用会提示并在下次启动时重试。卸载应用可能留下钥匙串项目，建议先移除账号并确认清理完成。</p>
+      <p>移除本机账号不会注销第三方账号、撤销服务商签发的密钥或删除服务商的记录。如需撤销授权或删除对方保存的数据，请前往相应服务商。其他设备、导出文件、备份及已送达的通知请另行管理。</p>
+      <p>移除 Antigravity 账号后，原快捷指令无法再向该账号写入记录。外部命令、快捷指令、源文件和旧版状态栏配置仍由你管理。参阅<a href="support.html#antigravity">导入与迁移说明</a>。</p>
+
+      <h2>6. 隐私问题与联系</h2>
+      <p>如需协助删除数据或有隐私问题，请通过<a href="./support.html">技术支持页面</a>联系开发者。<a href="https://github.com/lijason1121/lijason1121.github.io/issues">GitHub Issues</a> 是公开的，请勿提交密钥、Cookie、原始文件或含有个人信息的截图。</p>
+      <p>QuotaDesk 独立开发，与所列服务商没有隶属关系，也未获其背书。服务名称仅用于说明兼容性。</p>
     </article>
 
-    <article class="card" lang="en">
-      <div class="badge">English</div>
+    <article class="card" id="en" lang="en">
+      <div class="badge">English</div> <a class="switch" href="#zh-Hans" lang="zh-Hans">阅读简体中文</a>
       <h1>QuotaDesk Privacy Policy</h1>
-      <p class="meta">Last updated on December 12, 2026 · Platform: macOS, iOS/iPadOS</p>
+      <p class="meta">Updated December 12, 2026 · iPhone, Mac and widgets</p>
 
-      <h2>1. Core Commitment: No Server, Zero Data Collection</h2>
-      <p>
-        Your privacy matters. <strong>QuotaDesk has no server and does no analytics, tracking, or advertising. It contains no third-party SDKs.</strong>
-        The developer cannot see any of your account data. The app does not collect or upload your name, email address, location, contacts, photos, or any identifiers.
-      </p>
+      <p><strong>The developer does not collect your personal data through QuotaDesk.</strong> You don’t need a QuotaDesk account. Your device contacts the providers you choose directly for sign-in and quota checks. The developer has no server that receives these requests and cannot see your credentials or usage history through the app.</p>
+      <p>QuotaDesk has no ads or third-party analytics or advertising SDKs. It does not track you across apps. Quota checks do not send prompts or read your conversations.</p>
 
-      <h2>2. Account Sign-In and Local Storage</h2>
+      <h2>1. What goes to each provider?</h2>
       <ul>
-        <li>Account sign-in happens in an <strong>isolated in-app browser view</strong>; the login state stays on your device.</li>
-        <li>Subscription keys are stored in the device <code>Keychain</code>.</li>
-        <li>Usage snapshots and history are stored locally on the device.</li>
-        <li>Widgets read a local snapshot through an <code>App Group</code> container on the device.</li>
+        <li><strong>Web sign-in.</strong> For ChatGPT (Codex), Claude and Cursor, QuotaDesk opens the provider’s sign-in page in an isolated browser view. WebKit stores each account’s session separately on this device. A quota check sends the provider its own session credentials, such as cookies or tokens, and any required account or workspace ID.</li>
+        <li><strong>Subscription keys.</strong> Keys for MiniMax, Kimi Code and Z.ai / GLM are stored in the local Keychain with iCloud Keychain sync disabled. Each check sends the key over HTTPS to the endpoint for the provider and region you selected.</li>
       </ul>
+      <p>Providers receive these requests and may process IP addresses, access times, device information and security logs under their own privacy policies. Sign-in pages may use cookies. If you sign in through another identity service, its policy also applies to that sign-in.</p>
+      <p>The default refresh interval is five minutes. QuotaDesk can refresh while running on Mac. On iPhone the interval applies in the foreground. iOS schedules background checks for key-based accounts only. To stop automatic checks, select “Manual only” in Settings. If you set a separate interval for an account, switch that account to manual refresh too.</p>
 
-      <h2>3. Antigravity imports (macOS)</h2>
-      <p>
-        You can pass the output of <code>agy usage --json</code> to QuotaDesk through Shortcuts, click Import from Clipboard, or choose a JSON file in the system file picker.
-      </p>
-      <ul>
-        <li>You run the command in Terminal or in a shortcut you set up. QuotaDesk does not execute commands or access agy credentials or its configuration folder.</li>
-        <li>QuotaDesk reads the clipboard only when you click Import from Clipboard. File access is limited to the selected file during import.</li>
-        <li>QuotaDesk processes the output on your Mac and saves only quota windows, percentages, reset times and the import time. It discards the raw JSON, conversation identifiers and descriptions.</li>
-      </ul>
+      <h2>2. What stays on your device?</h2>
+      <p>Each device keeps its own account labels, local IDs, providers, regions, plans, usage windows, usage levels, reset times and observation times. Preferences include language, display, alert and refresh settings.</p>
+      <p>When QuotaDesk saves a new reading, it trims that account’s history to the 30 days ending at the latest reading. Older records may remain longer if updates stop. You can view the last 7 days for free or the last 30 days after a one-time purchase. If a local archive is damaged, the app may keep a separate recovery copy on the device.</p>
+      <p>Widgets read recent quota snapshots from a shared container on the device. If you enable alerts, the device generates them locally when usage changes. Widgets and notifications can show account labels, quotas and reset times on your Lock Screen. You can remove widgets or turn off notifications and previews in system settings.</p>
 
-      <h2>4. Required Reason APIs</h2>
-      <ul>
-        <li><code>UserDefaults</code>: app preferences only (reason code CA92.1).</li>
-        <li>QuotaDesk checks the modification time of a JSON file you select to prevent an older file from replacing more recent data (reason code 3B52.1).</li>
-      </ul>
+      <h2>3. Imports and exports</h2>
+      <p>On Mac you can import Antigravity data from <code>agy usage --json</code> through Shortcuts, the clipboard or a file. You or your shortcut run the command. QuotaDesk does not run commands or access agy credentials or its configuration folder. Shortcuts uses the local account label and ID to select the destination.</p>
+      <p>QuotaDesk reads the clipboard only when you choose Import from Clipboard. File access is temporary and limited to the file you select. The app checks its modification time to prevent older data from replacing newer readings. It parses the input on your Mac and saves only supported quota windows, percentages, reset times and the import time. It does not retain the raw JSON.</p>
+      <p>CSV exports include local account IDs, labels, provider names, quota windows, usage percentages and timestamps. They exclude credentials. Files go to the location you choose, which may sync through a cloud storage provider. Review the contents before sharing.</p>
 
-      <h2>5. In-App Purchases</h2>
-      <p>
-        Purchases are processed by Apple via <strong>StoreKit</strong>; Apple's own privacy policy applies to the purchase.
-      </p>
+      <details>
+        <summary>How QuotaDesk uses system APIs</summary>
+        <p>QuotaDesk uses UserDefaults for preferences (CA92.1) and the modification time of a JSON file you select to detect outdated readings (3B52.1).</p>
+      </details>
 
-      <h2>6. Data Deletion</h2>
-      <p>
-        All data stays on your device and is under your control.
-      </p>
-      <ul>
-        <li>Remove an account inside the app to delete its login state or key, along with its history.</li>
-        <li>Uninstalling the app removes the remaining local data.</li>
-        <li>Removing an Antigravity account invalidates its shortcut connection. You control your shortcuts, source files and earlier status line settings. See <a href="support.html#antigravity">import and migration instructions</a>.</li>
-      </ul>
+      <h2>4. Purchases and restores</h2>
+      <p>Apple handles the one-time purchase and restores through StoreKit. QuotaDesk verifies transactions on the device to unlock features. The developer does not receive payment details through the app. The <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a> covers Apple’s handling of transactions and system diagnostics.</p>
 
-      <h2>7. Contact</h2>
-      <p>
-        If you have any questions about this Privacy Policy, please open an issue on
-        <a href="https://github.com/lijason1121/lijason1121.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>
-        or visit the <a href="./support.html">Support Page</a>.
-      </p>
+      <h2>5. How can you disconnect and delete data?</h2>
+      <p>Choose “Remove account” in the account menu to stop future checks and remove that account’s records, history and individual settings from the active dashboard. The app attempts to clear its web session or Keychain item. If cleanup fails, it displays a warning and retries at the next launch. Keychain items may survive uninstallation, so remove accounts and confirm cleanup before deleting the app.</p>
+      <p>Removing an account locally does not close your provider account, revoke a key or erase the provider’s records. Contact the provider or use its settings to revoke access or request deletion. Manage other devices, exported files, backups and delivered notifications separately.</p>
+      <p>After you remove an Antigravity account, its old shortcut cannot update it. You control external commands, shortcuts, source files and any earlier status line configuration. See the <a href="support.html#antigravity">import and migration instructions</a>.</p>
+
+      <h2>6. Privacy questions and contact</h2>
+      <p>For help deleting data or other privacy questions, contact the developer through the <a href="./support.html">support page</a>. <a href="https://github.com/lijason1121/lijason1121.github.io/issues">GitHub Issues</a> is public. Please keep keys, cookies, raw files and screenshots with personal information out of public reports.</p>
+      <p>QuotaDesk is independently developed and has no affiliation with or endorsement from the providers listed here. Service names identify compatible services only.</p>
     </article>
 
     <footer>© 2026 QuotaDesk · lijason1121</footer>
