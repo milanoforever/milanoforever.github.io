@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Link Router · 隐私政策 / Privacy Policy</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="../apps.css">
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="./">← Smart Link Router</a>
+      <a href="./support.html">技术支持 / <span lang="en">Support</span> →</a>
+    </nav>
+    <article>
+      <h1><span lang="en">Smart Link Router</span><span class="separator"> · </span><span>隐私政策 / <span lang="en">Privacy Policy</span></span></h1>
+      <p class="meta">更新日期 / <span lang="en">Last updated</span> · <time datetime="2026-12-12">2026-12-12</time></p>
+      <section>
+        <h2>链接如何分流 / <span lang="en">How links are routed</span></h2>
+        <p>智能链接分流器接收交给它的 HTTP 和 HTTPS 链接，在 Mac 上结合规则和可用的来源应用信息选择目标。它将处理后的网址交给所选浏览器打开。浏览器和目标网站会按各自的隐私政策处理该请求。开发者不接收分流记录，也不使用广告或行为追踪服务。</p>
+        <p lang="en">Smart Link Router receives HTTP and HTTPS links sent to it. On your Mac, it matches the URL and available source-app information against your rules and passes the resulting URL to the selected browser. The browser and destination site handle the request under their own privacy policies. The developer does not receive routing history or use advertising or behavioral tracking services.</p>
+      </section>
+      <section>
+        <h2>分流历史与删除 / <span lang="en">Routing history and deletion</span></h2>
+        <p>链接成功交给浏览器后，应用在本机记录原始网址、处理后的网址、时间、来源应用、命中的规则和目标浏览器或配置文件。原始网址可能包含敏感的查询参数，即使启用了链接净化也会保留。免费版保留最近 5 条，Pro 保留最近 100 条。可在「历史记录」中选择「清空历史」，并在规则列表中删除规则。</p>
+        <p lang="en">After a successful handoff, the app stores the original and resulting URLs, time, source app, matched rule and destination browser or profile locally. The original URL can contain sensitive query parameters even when link cleaning is enabled. The free version keeps the last five entries and Pro keeps the last 100. Choose Clear history in History to remove them. You can delete rules in the rule list.</p>
+      </section>
+      <section>
+        <h2>浏览器和配置文件 / <span lang="en">Browsers and profiles</span></h2>
+        <p>应用向 macOS 查询可用浏览器。你可以授权应用只读访问 Chromium 系浏览器的 Local State 文件，以读取配置文件名称和目录标识。应用在本机保存文件访问书签和偏好。指定配置文件时，应用会创建包含网址和配置文件目录名的临时快捷方式，交给浏览器后安排清理。</p>
+        <p lang="en">The app asks macOS which browsers are available. You can grant read-only access to a Chromium browser’s Local State file to read profile names and directory identifiers. File access bookmarks and preferences are stored on your Mac. For profile routing, the app creates a temporary shortcut containing the URL and profile directory name and schedules its removal after handoff.</p>
+      </section>
+      <section>
+        <h2>可选的短链还原 / <span lang="en">Optional short-link expansion</span></h2>
+        <p>短链还原默认关闭。启用后，应用仅向 t.co 或 bit.ly 发送 HTTPS HEAD 请求来读取重定向地址，最多请求四次。短链服务会收到请求中的路径、查询参数和网络地址。请求不携带浏览器 Cookie。规则测试框只在本地预览，不发起短链请求。</p>
+        <p lang="en">Short-link expansion is off by default. When enabled, the app makes up to four HTTPS HEAD requests to t.co or bit.ly to read redirect destinations. The shortener receives the requested path, query parameters and network address. These requests do not use browser cookies. The local rule preview makes no expansion requests.</p>
+      </section>
+      <section>
+        <h2>购买与恢复 / <span lang="en">Purchases and restoration</span></h2>
+        <p>Apple 通过 StoreKit 处理购买与恢复。Smart Link Router 验证交易以确定 Pro 权益，开发者无法查看你的支付卡信息。</p>
+        <p lang="en">Apple processes purchases and restorations through StoreKit. Smart Link Router verifies transactions to determine Pro access. The developer has no access to your payment card details.</p>
+      </section>
+      <section>
+        <h2>隐私问题 / <span lang="en">Privacy questions</span></h2>
+        <p>如有隐私问题，请通过技术支持页联系开发者。</p>
+        <p lang="en">For questions about this policy, contact the developer through the support page.</p>
+        <p><a href="./support.html">技术支持 / <span lang="en">Support</span> →</a></p>
+      </section>
+    </article>
+  </main>
+  <footer>© 2026 Smart Link Router · lijason1121</footer>
+</body>
+</html>
