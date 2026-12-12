@@ -36,6 +36,8 @@
     .wrap { max-width: 780px; margin: 0 auto; }
     nav {
       display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 18px;
@@ -84,14 +86,12 @@
       border-top: 1px solid var(--border);
     }
     .faq-item { margin-bottom: 16px; }
-    .faq-item strong { display: block; margin-bottom: 4px; }
+    .faq-item h3 { font-size: 16px; margin: 0 0 4px; }
     .faq-item p { margin: 0; color: var(--muted); font-size: 14px; }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9em;
-      background: rgba(127, 127, 127, 0.14);
-      padding: 2px 6px;
-      border-radius: 6px;
+    .faq-item p + p { margin-top: 6px; }
+    @media (max-width: 480px) {
+      .card { padding: 20px; }
+      .btn { text-align: center; }
     }
     footer {
       text-align: center;
@@ -105,56 +105,60 @@
   <main class="wrap">
     <nav>
       <a href="./">← SlackPay</a>
-      <a href="./privacy.html">隐私政策 / Privacy Policy →</a>
+      <a href="./privacy.html">隐私政策 / <span lang="en">Privacy Policy</span> →</a>
     </nav>
 
     <section class="card">
-      <div class="badge">Technical Support · macOS 15.0+</div>
-      <h1>SlackPay 技术支持 / Support</h1>
+      <div class="badge" lang="en">Technical Support · macOS 15.0+</div>
+      <h1>SlackPay 技术支持 / <span lang="en">Support</span></h1>
       <p class="lead">
-        遇到使用问题、购买恢复异常或有功能建议？欢迎通过下方入口提交反馈，我们会尽快回复。<br />
-        Need help with SlackPay, purchase restoration, or permissions? Reach out via GitHub Issues below.
+        有问题或建议？请登录 GitHub，新建 Issue 并在标题中注明 SlackPay。反馈内容公开可见，请勿附上薪资、浏览记录、账号或购买凭证。<br />
+        <span lang="en">For help or suggestions, sign in to GitHub and open an issue with SlackPay in the title. Issues are public. Leave out your salary, browsing history, account details and receipts.</span>
       </p>
-      <a class="btn" href="https://github.com/lijason1121/lijason1121.github.io/issues/new?title=%5BSlackPay%5D%20" target="_blank" rel="noopener">
-        提交问题反馈 / Submit an Issue
+      <a class="btn" href="https://github.com/milanoforever/milanoforever.github.io/issues" target="_blank" rel="noopener">
+        问题反馈 / <span lang="en">GitHub Issues</span>
       </a>
 
       <h2>常见问题（FAQ）</h2>
 
       <div class="faq-item">
-        <strong>1. 换机或重装后如何恢复 SlackPay Pro？ / How do I restore my Pro purchase?</strong>
-        <p>
-          打开 SlackPay 的「设置」或升级弹窗，点击底部的「恢复购买 / Restore Purchases」，登录原购买使用的 Apple ID 即可自动恢复（由 Apple StoreKit 2 处理，不会重复扣费）。<br />
-          Open Settings or the upgrade sheet and click <em>Restore Purchases</em> using the same Apple ID.
-        </p>
+        <h3>1. 免费版可以监控网站吗？ / <span lang="en">Can I monitor websites for free?</span></h3>
+        <p>可以。免费版可添加 1 个 App 和 2 个网站，查看近 7 天的趋势。Pro 可查看近 365 天的趋势。</p>
+        <p lang="en">Yes. The free version lets you add 1 app and 2 websites and view trends for the last 7 days. Pro shows trends for the last 365 days.</p>
       </div>
 
       <div class="faq-item">
-        <strong>2. 为什么会请求浏览器自动化权限？ / Why does SlackPay request browser Automation permission?</strong>
-        <p>
-          仅在使用 Pro 版的“网站域名规则”时，SlackPay 需要读取前台浏览器当前活跃标签页的域名（支持 Safari、Chrome、Arc、Edge、Brave）。所有计算 100% 在本地完成，绝不上传。你可以在 <code>系统设置 → 隐私与安全性 → 自动化</code> 随时开启或关闭。<br />
-          Required only for optional Pro website domain tracking (Safari, Chrome, Arc, Edge, Brave). All matching runs 100% locally. Manage anytime in <code>System Settings → Privacy &amp; Security → Automation</code>.
-        </p>
+        <h3>2. 如何授权浏览器？ / <span lang="en">How do I authorize a browser?</span></h3>
+        <p>在首次引导中添加网站后，可选择并授权浏览器。也可稍后在「设置 → 摸鱼清单 → 网站监控浏览器」中为 Safari、Chrome、Arc、Edge 或 Brave 点击「开启监控」。此时 macOS 可能会请求该浏览器的自动化权限。</p>
+        <p lang="en">After adding a website during setup, select and authorize a browser. You can also go to Settings → Slack List → Website Monitoring Browsers and click Turn On Monitoring for Safari, Chrome, Arc, Edge or Brave. macOS may then ask for Automation permission for that browser.</p>
       </div>
 
       <div class="faq-item">
-        <strong>3. 如何开启或关闭开机自动启动？ / How do I toggle Launch at Login?</strong>
-        <p>
-          打开 SlackPay「设置 → 通用」，切换「开机自动启动 / Launch at Login」开关即可；也可在 macOS <code>系统设置 → 通用 → 登录项</code> 中管理。<br />
-          Toggle <em>Launch at Login</em> in SlackPay Settings → General, or manage it in macOS <code>System Settings → General → Login Items</code>.
-        </p>
+        <h3>3. 拒绝自动化权限会怎样？ / <span lang="en">What if I deny Automation permission?</span></h3>
+        <p>有生效的网站规则且所选浏览器在前台时，SlackPay 需要读取当前标签页的网址，在本机匹配域名。拒绝后，该浏览器中的网站规则无法匹配，App 规则仍可用。要重新授权，请在「系统设置 → 隐私与安全性 → 自动化」中允许 SlackPay 控制该浏览器。</p>
+        <p lang="en">When a website rule is active and the selected browser is in front, SlackPay reads the active tab’s URL to match the domain on your Mac. If you deny access, website rules won’t work in that browser. App rules still work. To grant access later, allow SlackPay to control that browser in System Settings → Privacy &amp; Security → Automation.</p>
       </div>
 
       <div class="faq-item">
-        <strong>4. 我的薪资与统计数据会上传到云端吗？ / Is my salary or usage data uploaded?</strong>
-        <p>
-          不会。所有薪资设置、监控规则和历史记录均 100% 存储在你的本地 Mac 上。详情请参阅 <a href="./privacy.html">隐私政策 / Privacy Policy</a>。<br />
-          No. Everything stays 100% local on your Mac. See our <a href="./privacy.html">Privacy Policy</a> for details.
-        </p>
+        <h3>4. 如何恢复 SlackPay Pro？ / <span lang="en">How do I restore SlackPay Pro?</span></h3>
+        <p>用购买时的 Apple 账户登录 Mac 上的 App Store。在 SlackPay「设置 → Pro 授权」或升级窗口中点击「恢复购买」。如未找到购买记录，请先核对 App Store 账户和订单状态，避免重复购买。</p>
+        <p lang="en">Sign in to the Mac App Store with the Apple Account you used to buy Pro. In SlackPay, click Restore Purchases under Settings → Pro License or in the upgrade window. If no purchase is found, check your App Store account and order status before buying again.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>5. 恢复购买会找回账本吗？ / <span lang="en">Does restoring Pro recover my ledger?</span></h3>
+        <p>不会。SlackPay 通过 Apple 的 StoreKit 核对 Pro 购买记录。薪资设置、规则和账本保存在本机。换机或重装后，恢复购买无法迁移或找回这些数据。详见<a href="./privacy.html">隐私政策</a>。</p>
+        <p lang="en">No. SlackPay verifies your Pro purchase through Apple’s StoreKit. Your pay settings, rules and ledger are stored on your Mac. Restoring purchases can’t transfer or recover this data after switching Macs or reinstalling SlackPay. See the <a href="./privacy.html">Privacy Policy</a>.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>6. 如何切换开机自动启动？ / <span lang="en">How do I change Launch at Login?</span></h3>
+        <p>在 SlackPay「设置 → 时薪与安全线」中切换「开机自动启动」。如需批准，请点击「打开登录项设置」并允许 SlackPay 自启动。</p>
+        <p lang="en">In SlackPay, go to Settings → Rate &amp; Cap and toggle Launch at Login. If approval is required, click Open Login Items and allow SlackPay to launch at login.</p>
       </div>
     </section>
 
-    <footer>© 2026 SlackPay · lijason1121</footer>
+    <footer>© 2026 SlackPay</footer>
   </main>
 </body>
 </html>
