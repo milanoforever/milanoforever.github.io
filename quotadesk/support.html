@@ -33,7 +33,7 @@
       line-height: 1.7;
       padding: 36px 20px 60px;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
+    .wrap { max-width: 780px; margin: 0 auto; overflow-wrap: anywhere; }
     nav {
       display: flex;
       justify-content: space-between;
@@ -109,14 +109,14 @@
     </nav>
 
     <section class="card">
-      <div class="badge">Technical Support · macOS 14+ · iOS/iPadOS 17+</div>
+      <div class="badge">iPhone (iOS 17+) · Mac (macOS 14+)</div>
       <h1>QuotaDesk 技术支持 / Support</h1>
       <p class="lead">
-        遇到使用问题、购买恢复异常或有功能建议？欢迎通过下方入口提交反馈，我们会尽快回复。<br />
-        Need help with QuotaDesk, purchase restoration, or a feature request? Reach out via GitHub Issues below.
+        可以通过 GitHub Issues 反馈问题或提出建议。内容会公开显示，请勿提交密钥、Cookie、原始文件或含有个人信息的截图。<br />
+        <span lang="en">Report a problem or suggest a feature on GitHub Issues. Reports are public. Please omit keys, cookies, raw files and screenshots containing personal information.</span>
       </p>
       <a class="btn" href="https://github.com/lijason1121/lijason1121.github.io/issues/new?title=%5BQuotaDesk%5D%20" target="_blank" rel="noopener">
-        提交问题反馈 / Submit an Issue
+        提交公开反馈 / <span lang="en">Open a public issue</span>
       </a>
 
       <h2>常见问题（FAQ）</h2>
@@ -130,10 +130,10 @@
       </div>
 
       <div class="faq-item">
-        <strong>2. 为什么有些账号在 iOS 上不会后台刷新？ / Why don't some accounts refresh in the background on iOS?</strong>
+        <strong>2. 为什么有些账号在 iPhone 上不会后台刷新？ / <span lang="en">Why don’t some accounts refresh in the background on iPhone?</span></strong>
         <p>
-          在 iOS 上，只有使用订阅密钥 的账号会在后台刷新；其他账号需要在应用位于前台时刷新。<br />
-          On iOS, only accounts that use a subscription key refresh in the background. Other accounts refresh while the app is in the foreground.
+          只有使用订阅密钥的账号支持后台刷新，时间由 iOS 安排。使用网页登录的账号需要打开 QuotaDesk 才能刷新。<br />
+          <span lang="en">iOS schedules background refreshes only for accounts that use a subscription key. Open QuotaDesk to refresh accounts that use web sign-in.</span>
         </p>
       </div>
 
@@ -164,16 +164,16 @@
       <div class="faq-item">
         <strong>5. 购买记录找不到怎么办？ / What if a purchase is missing?</strong>
         <p>
-          在应用中使用「恢复购买 / Restore purchases」即可。<br />
-          Use <em>Restore purchases</em> in the app.
+          在 QuotaDesk 的「设置」中找到「进阶功能」，选择「恢复购买」。<br />
+          <span lang="en">Open Settings in QuotaDesk and choose <em>Restore purchases</em> under <em>Advanced features</em>.</span>
         </p>
       </div>
 
       <div class="faq-item">
         <strong>6. QuotaDesk 支持哪些系统？ / Which systems does QuotaDesk support?</strong>
         <p>
-          macOS 14+，iOS/iPadOS 17+。Antigravity 导入功能仅在 macOS 上提供。<br />
-          macOS 14+ and iOS/iPadOS 17+. The Antigravity feature is available on macOS only.
+          iPhone 需要 iOS 17 或更高版本，Mac 需要 macOS 14 或更高版本。仅 Mac 支持导入 Antigravity 额度。<br />
+          <span lang="en">QuotaDesk requires iOS 17 or later on iPhone or macOS 14 or later on Mac. Antigravity imports are available only on Mac.</span>
         </p>
       </div>
     </section>
