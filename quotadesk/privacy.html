@@ -101,7 +101,7 @@
     <article class="card">
       <div class="badge">简体中文</div>
       <h1>QuotaDesk 隐私政策</h1>
-      <p class="meta">生效日期：2026-12-05 · 适用平台：macOS、iOS/iPadOS</p>
+      <p class="meta">更新日期：2026-12-12 · 适用平台：macOS、iOS/iPadOS</p>
 
       <h2>1. 核心承诺：无服务器，零数据收集</h2>
       <p>
@@ -117,20 +117,20 @@
         <li>小组件通过设备上的 <code>App Group</code> 容器读取本地快照。</li>
       </ul>
 
-      <h2>3. Antigravity 文件夹访问说明（macOS）</h2>
+      <h2>3. Antigravity 额度导入（macOS）</h2>
       <p>
-        在 macOS 上，Antigravity 功能会请求你通过系统文件选择器选取 <code>~/.gemini/antigravity-cli</code> 文件夹，此请求只出现一次。
+        你可以通过「快捷指令」把 <code>agy usage --json</code> 的输出传给 QuotaDesk，也可以点击「从剪贴板导入」或用系统文件选择器选取一个 JSON 文件。
       </p>
       <ul>
-        <li>只有在获得你的明确授权后，应用才会读写该文件夹中的 <code>settings.json</code>，且只涉及其中的 <code>statusLine</code> 条目。</li>
-        <li>应用的采集器将额度百分比、重置时间、采集时间与套餐名称写入应用自己的沙盒容器。</li>
-        <li>你可以随时关闭该功能。</li>
+        <li>QuotaDesk 不执行终端命令，不读取 agy 的登录凭据或配置目录。命令由你在终端或自己配置的快捷指令中运行。</li>
+        <li>应用仅在你点击导入时读取剪贴板，只在导入期间读取所选文件，不保留文件访问权限。</li>
+        <li>输出在本机解析。应用只保存额度窗口及百分比、重置时间和导入时间，不保存原始 JSON、会话标识或说明文本。</li>
       </ul>
 
       <h2>4. Required Reason API 说明</h2>
       <ul>
         <li><code>UserDefaults</code>：仅用于保存应用偏好设置（理由代码 CA92.1）。</li>
-        <li>文件时间戳：用于检测本地采集器快照何时发生变化（理由代码 C617.1）。</li>
+        <li>导入时读取你所选 JSON 文件的修改时间，防止旧文件覆盖较新的额度记录（理由代码 3B52.1）。</li>
       </ul>
 
       <h2>5. 应用内购买（In-App Purchases）</h2>
@@ -145,7 +145,7 @@
       <ul>
         <li>在应用内移除某个账号，会删除该账号的登录状态或订阅密钥，以及它的历史记录。</li>
         <li>卸载应用会删除其余的本地数据。</li>
-        <li>关闭 Antigravity 采集器后，应用会恢复 <code>settings.json</code> 中原先的 <code>statusLine</code> 配置。</li>
+        <li>移除 Antigravity 账号后，原快捷指令不能再写入该账号。请自行管理快捷指令、源文件和旧版状态栏配置。详见<a href="support.html#antigravity">导入与迁移说明</a>。</li>
       </ul>
 
       <h2>7. 联系我们</h2>
@@ -159,7 +159,7 @@
     <article class="card" lang="en">
       <div class="badge">English</div>
       <h1>QuotaDesk Privacy Policy</h1>
-      <p class="meta">Effective Date: December 5, 2026 · Platform: macOS, iOS/iPadOS</p>
+      <p class="meta">Last updated on December 12, 2026 · Platform: macOS, iOS/iPadOS</p>
 
       <h2>1. Core Commitment: No Server, Zero Data Collection</h2>
       <p>
@@ -175,20 +175,20 @@
         <li>Widgets read a local snapshot through an <code>App Group</code> container on the device.</li>
       </ul>
 
-      <h2>3. Antigravity Folder Access (macOS)</h2>
+      <h2>3. Antigravity imports (macOS)</h2>
       <p>
-        On macOS, the Antigravity feature asks you once to pick the <code>~/.gemini/antigravity-cli</code> folder through the system file picker.
+        You can pass the output of <code>agy usage --json</code> to QuotaDesk through Shortcuts, click Import from Clipboard, or choose a JSON file in the system file picker.
       </p>
       <ul>
-        <li>Only with that explicit grant does the app read or write <code>settings.json</code> in that folder, and only the <code>statusLine</code> entry.</li>
-        <li>The app's collector writes quota percentages, reset times, capture time, and plan name into the app's own sandbox container.</li>
-        <li>You can disable this at any time.</li>
+        <li>You run the command in Terminal or in a shortcut you set up. QuotaDesk does not execute commands or access agy credentials or its configuration folder.</li>
+        <li>QuotaDesk reads the clipboard only when you click Import from Clipboard. File access is limited to the selected file during import.</li>
+        <li>QuotaDesk processes the output on your Mac and saves only quota windows, percentages, reset times and the import time. It discards the raw JSON, conversation identifiers and descriptions.</li>
       </ul>
 
       <h2>4. Required Reason APIs</h2>
       <ul>
         <li><code>UserDefaults</code>: app preferences only (reason code CA92.1).</li>
-        <li>File timestamps: to detect when the local collector snapshot changes (reason code C617.1).</li>
+        <li>QuotaDesk checks the modification time of a JSON file you select to prevent an older file from replacing more recent data (reason code 3B52.1).</li>
       </ul>
 
       <h2>5. In-App Purchases</h2>
@@ -203,7 +203,7 @@
       <ul>
         <li>Remove an account inside the app to delete its login state or key, along with its history.</li>
         <li>Uninstalling the app removes the remaining local data.</li>
-        <li>Disabling the Antigravity collector restores the previous <code>statusLine</code> configuration in <code>settings.json</code>.</li>
+        <li>Removing an Antigravity account invalidates its shortcut connection. You control your shortcuts, source files and earlier status line settings. See <a href="support.html#antigravity">import and migration instructions</a>.</li>
       </ul>
 
       <h2>7. Contact</h2>

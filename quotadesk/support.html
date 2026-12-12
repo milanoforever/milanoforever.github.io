@@ -140,16 +140,24 @@
       <div class="faq-item">
         <strong>3. 小组件显示的数据不是最新的怎么办？ / What if a widget shows stale data?</strong>
         <p>
-          打开 QuotaDesk 刷新一次即可。小组件显示的是最近一次的快照。<br />
-          Open QuotaDesk to refresh. Widgets display the most recent snapshot.
+          小组件显示最近一次记录。Antigravity 需要重新导入额度，其他账号可打开 QuotaDesk 刷新。<br />
+          Widgets show the most recent record. Import new Antigravity usage or open QuotaDesk to refresh other accounts.
         </p>
       </div>
 
-      <div class="faq-item">
-        <strong>4. Antigravity 采集没有显示任何数据怎么办？ / What if Antigravity collection shows nothing?</strong>
+      <div class="faq-item" id="antigravity">
+        <strong>4. 如何在 Mac 上导入 Antigravity 额度？ / How do I import Antigravity usage on Mac?</strong>
         <p>
-          在「采集设置」中启用采集，并选取 <code>~/.gemini/antigravity-cli</code> 文件夹。状态栏命令（<code>statusLine</code>）需要 Mac 上安装了 <code>python3</code>（随 Xcode 或 Command Line Tools 提供）。<br />
-          Enable it from Collector settings and pick the <code>~/.gemini/antigravity-cli</code> folder. The status line command needs <code>python3</code> on the Mac (comes with Xcode or Command Line Tools).
+          添加 Antigravity 账号后，确认 <code>agy</code> 已登录目标账号。在「快捷指令」的「运行 Shell 脚本」操作中填入 <code>agy usage --json</code>。找不到命令时，用终端中 <code>command -v agy</code> 返回的完整路径替换 <code>agy</code>。添加 QuotaDesk 的「导入 Antigravity 额度」，选择账号并将上一步的输出传给「额度 JSON 文本」。<br />
+          Add an Antigravity account and check that <code>agy</code> is signed in to it. In Shortcuts, add Run Shell Script with <code>agy usage --json</code>. If needed, replace <code>agy</code> with its full path from <code>command -v agy</code> in Terminal. Add Import Antigravity Usage from QuotaDesk, select the account and connect Usage JSON Text to the script output.
+        </p>
+        <p>
+          也可以在终端运行同一命令，在账号菜单里选择「导入额度…」，粘贴最新完整输出或选择 JSON 文件（不超过 64 KB）。若无可用的百分比，请核对 <a href="https://antigravity.google/docs/cli/commands/usage/">CLI 版本和登录方式</a>。<br />
+          You can also run the command in Terminal. Choose Import Usage… from the account menu and paste the full, latest output or select a JSON file up to 64 KB. If there are no quota percentages, check your <a href="https://antigravity.google/docs/cli/commands/usage/">CLI version and sign-in method</a>.
+        </p>
+        <p>
+          使用过旧版状态栏采集时，请在升级前通过旧版「停用自动采集」恢复原设置。新版保留历史，不会修改 <code>statusLine</code>。已升级且无法恢复时，请通过本页联系方式获取帮助，切勿发送登录凭据或原始配置。<br />
+          If you used the previous status line collector, choose Disable Automatic Collection in the old version before upgrading. The new version preserves your history and leaves <code>statusLine</code> untouched. If you need help after upgrading, contact support without sharing credentials or configuration files.
         </p>
       </div>
 
@@ -164,7 +172,7 @@
       <div class="faq-item">
         <strong>6. QuotaDesk 支持哪些系统？ / Which systems does QuotaDesk support?</strong>
         <p>
-          macOS 14+，iOS/iPadOS 17+。Antigravity 采集功能仅在 macOS 上提供。<br />
+          macOS 14+，iOS/iPadOS 17+。Antigravity 导入功能仅在 macOS 上提供。<br />
           macOS 14+ and iOS/iPadOS 17+. The Antigravity feature is available on macOS only.
         </p>
       </div>
