@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Link Router · 技术支持 / Support</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="../apps.css">
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="./">← Smart Link Router</a>
+      <a href="./privacy.html">隐私政策 / <span lang="en">Privacy Policy</span> →</a>
+    </nav>
+    <article>
+      <h1><span lang="en">Smart Link Router</span><span class="separator"> · </span><span>技术支持 / <span lang="en">Support</span></span></h1>
+      <section>
+        <h2>如何接管链接或换回原浏览器？ / <span lang="en">How do I start or stop routing links?</span></h2>
+        <p>在首次引导中点「设为默认浏览器」并确认。也可以在 Mac 的「系统设置 → 桌面与程序坞 → 默认网页浏览器」中选择智能链接分流器或换回之前的浏览器。</p>
+        <p lang="en">Choose Set as default browser during setup and confirm. To switch to Smart Link Router or back to your previous browser, open System Settings → Desktop &amp; Dock → Default web browser on your Mac.</p>
+      </section>
+      <section>
+        <h2>为什么链接在另一个浏览器打开？ / <span lang="en">Why did a different browser open?</span></h2>
+        <p>先检查是否按住了选择器修饰键（默认为 Option），以及是否启用了一小时临时覆盖。然后检查规则顺序，第一条匹配的规则优先生效。未命中时会使用兜底浏览器或弹出选择器。</p>
+        <p lang="en">Check the picker modifier key (Option by default) and any active one-hour override. The first matching rule in the list takes priority. If nothing matches, the app uses the fallback browser or shows the picker.</p>
+      </section>
+      <section>
+        <h2>如何测试域名规则？ / <span lang="en">How can I test a domain rule?</span></h2>
+        <p>在规则列表下方输入示例网址。规则 *.example.com 可以匹配 docs.example.com，根域名 example.com 需要单独的规则。测试时按输入的地址匹配，实际分流时若开启短链还原，匹配结果可能不同。</p>
+        <p lang="en">Enter a sample URL below the rule list. The pattern *.example.com matches docs.example.com. Add a separate rule for example.com itself. The preview uses the address as entered, so a real link may match differently when short-link expansion is enabled.</p>
+      </section>
+      <section>
+        <h2>如何选择工作配置文件？ / <span lang="en">How do I select a work profile?</span></h2>
+        <p>在「浏览器」中找到 Chrome、Edge、Brave 或 Vivaldi，选择「读取配置文件…」，按提示选择对应的 Local State 文件。勾选希望在选择器中显示的配置文件。指定配置文件需要 Pro 和支持配置文件快捷方式的浏览器版本。</p>
+        <p lang="en">Find Chrome, Edge, Brave or Vivaldi in Browsers. Choose Read profiles… and select the corresponding Local State file when prompted. Check the profiles you want in the picker. Profile routing requires Pro and a browser version that supports profile shortcuts.</p>
+      </section>
+      <section>
+        <h2>如何恢复永久专业版？ / <span lang="en">How do I restore Lifetime Pro?</span></h2>
+        <p>在 Mac App Store 登录购买时使用的 Apple 账户，打开应用的「永久专业版」页面，点「恢复购买」。</p>
+        <p lang="en">Sign in to the Mac App Store with the Apple Account used for the purchase. Open Lifetime Pro in the app and choose Restore purchase.</p>
+      </section>
+      <section>
+        <h2>反馈问题 / <span lang="en">Report a problem</span></h2>
+        <p>请注明系统版本、应用版本和复现步骤。GitHub 问题报告公开可见。请用示例域名替换私人链接，省略查询参数、登录令牌和配置文件名。</p>
+        <p lang="en">Include your operating system, app version and steps to reproduce the issue. GitHub issues are public. Use example domains in place of private links and omit query parameters, login tokens and profile names.</p>
+        <p><a href="https://github.com/lijason1121/lijason1121.github.io/issues/new?title=%5BSmart%20Link%20Router%5D%20">提交反馈 / <span lang="en">Open a GitHub issue</span> →</a></p>
+      </section>
+    </article>
+  </main>
+  <footer>© 2026 Smart Link Router · lijason1121</footer>
+</body>
+</html>
