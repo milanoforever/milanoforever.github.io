@@ -36,6 +36,8 @@
     .wrap { max-width: 780px; margin: 0 auto; }
     nav {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 18px;
@@ -48,11 +50,15 @@
     }
     nav a:hover { text-decoration: underline; }
     .card {
+      overflow-wrap: anywhere;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 32px;
       margin-bottom: 20px;
+    }
+    @media (max-width: 480px) {
+      .card { padding: 24px 16px; }
     }
     .badge {
       display: inline-block;
@@ -101,92 +107,105 @@
     <article class="card">
       <div class="badge">简体中文</div>
       <h1>SlackPay（带薪摸鱼）隐私政策</h1>
-      <p class="meta">生效日期：2026-12-03 · 适用平台：macOS</p>
+      <p class="meta">生效日期：2026-12-03 · 适用平台：macOS 15+</p>
 
-      <h2>1. 核心承诺：100% 本地计算，零数据收集</h2>
+      <h2>1. SlackPay 在 Mac 上处理哪些数据？</h2>
       <p>
-        SlackPay 非常重视你的隐私。<strong>本应用不收集、不追踪、不上传、不出售也不与任何第三方共享你的任何个人数据或使用行为数据。</strong>
-        你设置的薪资参数、监控规则、每日统计记录以及生成的分享海报均 <strong>100% 在你的本地 Mac 上完成计算与存储</strong>。
+        SlackPay 根据前台应用、键鼠空闲时长和你设置的规则判断何时计时，并在本机按薪资设置计算金额、汇总统计和生成海报。
+        每台 Mac 的账本和规则相互独立。SlackPay 不会将薪资、账本或监控时读取的网址上传给开发者。
       </p>
+      <p>如果你复制或导出海报，剪贴板或你选择的位置会保留副本。分享前请检查海报中显示的金额和应用或网站名称。</p>
 
-      <h2>2. 本地数据存储</h2>
+      <h2>2. 数据保存在何处？</h2>
+      <p>SlackPay 在本机的应用沙盒内保存数据。以下文件路径均相对于沙盒内的 <code>Library/Application Support/</code>。</p>
       <ul>
-        <li>应用配置（如薪资模式、工作时段、语言与预算阈值）保存在 macOS 本地 <code>UserDefaults</code> 中。</li>
-        <li>每日摸鱼记录与自定义规则保存在本机应用数据目录（<code>Application Support/SlackPay/SlackPay.store</code>）。</li>
-        <li>本应用未集成任何第三方统计 SDK、广告 SDK 或远程崩溃上报服务。</li>
+        <li><strong>规则和账本</strong>保存在 <code>SlackPay-Local/SlackPay.store</code>。账目包括日期、匹配规则的名称和标识（应用标识或网站域名）、时长和金额。</li>
+        <li><strong>计时恢复文件</strong> <code>TimingRecoveryUSD.json</code> 与账本在同一目录，可能包含尚未入账的记录。该目录也可能有 <code>SlackPay.store-wal</code> 和 <code>SlackPay.store-shm</code> 等数据库辅助文件。</li>
+        <li><strong>设置</strong>（如薪资、工作时段和浏览器选择）另存于本机的 <code>UserDefaults</code>。如果设置无法读取，你选择“备份并重置设置”后，原设置的备份会保存在 <code>SlackPay-Settings-Backups/</code>。</li>
       </ul>
 
-      <h2>3. 浏览器自动化权限（AppleEvents）说明</h2>
+      <h2>3. 可选的浏览器自动化权限</h2>
       <p>
-        仅当你主动添加“网站域名监控规则”（Pro 功能）时，macOS 会向你请求针对受支持浏览器（Safari、Google Chrome、Arc、Microsoft Edge、Brave）的自动化授权。
+        免费版和 Pro 均支持网站规则。你可以在引导或设置中选择浏览器并请求 macOS 自动化授权。
+        SlackPay 支持 Safari、Google Chrome、Arc、Microsoft Edge 和 Brave。拒绝授权后，该浏览器的网站规则无法匹配，应用规则仍可使用。
       </p>
       <ul>
-        <li>SlackPay 仅在本地读取前台浏览器当前活跃标签页的<strong>域名</strong>，用于与你手动设置的规则比对并计时。</li>
-        <li>本应用<strong>不会</strong>记录你的完整浏览历史、页面内容或表单信息，更不会联网上传任何网址数据。</li>
-        <li>你可以随时在 <code>系统设置 → 隐私与安全性 → 自动化</code> 中撤销该授权。</li>
+        <li>有生效的网站规则，且你已开启监控并授权的浏览器在前台时，SlackPay 通过 AppleScript 读取当前活跃标签页的<strong>完整 URL</strong>，其中可能包含路径和查询参数。</li>
+        <li>SlackPay 在本机提取域名并与规则匹配。为减少重复读取，SlackPay 会在内存中临时缓存结果，供同一浏览器在 2 秒内复用。读取的完整 URL 不会写入账本或计时恢复文件。SlackPay 不读取页面内容、表单或浏览历史列表。</li>
+        <li>你可以在 SlackPay 设置中关闭某个浏览器的监控。若要同时撤销系统授权，请前往“系统设置 → 隐私与安全性 → 自动化”，关闭 SlackPay 对该浏览器的访问。</li>
       </ul>
 
-      <h2>4. 应用内购买（In-App Purchases）</h2>
+      <h2>4. 应用内购买与 Apple</h2>
       <p>
-        SlackPay Pro 的购买、收据验证与“恢复购买”完全通过 Apple 官方 <strong>StoreKit 2</strong> 在设备与 App Store 之间处理。本应用不会接触或存储你的支付方式与账单信息。
+        Apple 通过 App Store 处理付款。SlackPay 使用 StoreKit 购买和恢复 Pro，提交订单时会向 Apple 发送随机生成的订单标识符，并在本机偏好设置中保存核对订单所需的交易标识、购买和退款状态等信息。
+        “恢复购买”用于找回符合条件的 Pro 权益，无法恢复本机的账本、规则或设置。删除本机数据不会删除 Apple 的交易记录。
       </p>
 
-      <h2>5. 数据删除</h2>
-      <p>
-        所有数据均由你自己完全掌控。你可以随时在应用内修改或删除规则，或通过卸载本应用及清理本地应用支持目录彻底删除全部数据。
-      </p>
+      <h2>5. 如何删除本机数据？</h2>
+      <ul>
+        <li>在 SlackPay 设置中删除规则会停止该规则今后的匹配，已有账目仍会保留。卸载 SlackPay 也不保证清除所有数据。</li>
+        <li>如果要删除这台 Mac 上的全部规则和账目，请先确认计时记录已入账，再正常退出 SlackPay。<strong>如有保存或恢复错误，请先保留原文件并解决问题</strong>，以免丢失未入账的记录。</li>
+        <li>确认无需保留后，只移除上述沙盒内的 <code>SlackPay-Local/</code> 文件夹及其内容。请勿删除整个 <code>Application Support</code> 目录。</li>
+        <li>本机偏好设置、设置备份、导出的海报及其他备份副本需单独管理。</li>
+      </ul>
 
-      <h2>6. 联系我们</h2>
+      <h2>6. 隐私问题反馈</h2>
       <p>
-        如对本隐私政策有任何疑问，请通过
-        <a href="https://github.com/lijason1121/lijason1121.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>
-        或访问 <a href="./support.html">技术支持页面</a> 联系开发者。
+        你可以查看<a href="./support.html">技术支持页面</a>，或在 <a href="https://github.com/milanoforever/milanoforever.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a> 提问。
+        <strong>这是公开渠道。</strong>请勿发布薪资、网址、账本、交易凭证或包含个人信息的截图。
       </p>
     </article>
 
     <article class="card" lang="en">
       <div class="badge">English</div>
       <h1>SlackPay Privacy Policy</h1>
-      <p class="meta">Effective Date: December 3, 2026 · Platform: macOS</p>
+      <p class="meta">Effective Date: December 3, 2026 · Platform: macOS 15+</p>
 
-      <h2>1. Core Commitment: 100% Local Processing, Zero Data Collection</h2>
+      <h2>1. What does SlackPay process on your Mac?</h2>
       <p>
-        Your privacy matters. <strong>SlackPay does not collect, track, transmit, sell, or share any personal information, usage analytics, or browsing data.</strong>
-        All salary calculations, distraction rules, daily statistics, and exported posters are processed and stored <strong>100% locally on your Mac</strong>.
+        SlackPay uses the foreground app, keyboard and mouse idle time, and your rules to decide when to track time.
+        It uses your pay settings to calculate amounts, compile statistics and generate posters on your Mac.
+        Each Mac has its own ledger and rules. SlackPay does not upload your pay settings, ledger or monitored URLs to the developer.
       </p>
+      <p>Copying or exporting a poster puts a copy on the clipboard or in the location you choose. Check the amounts and app or website names shown before sharing.</p>
 
-      <h2>2. Local Storage</h2>
+      <h2>2. Where is your data stored?</h2>
+      <p>SlackPay stores data in its app sandbox on your Mac. The file paths below are relative to <code>Library/Application Support/</code> inside that sandbox.</p>
       <ul>
-        <li>App preferences (salary settings, work schedule, language, and daily limits) are stored locally in macOS <code>UserDefaults</code>.</li>
-        <li>Custom rules and daily records are stored locally in the app's data directory (<code>Application Support/SlackPay/SlackPay.store</code>).</li>
-        <li>SlackPay contains no third-party analytics, advertising SDKs, or telemetry trackers.</li>
+        <li><strong>Rules and ledger entries</strong> are stored in <code>SlackPay-Local/SlackPay.store</code>. Entries include the date, matched rule name and identifier (app ID or website domain), duration and amount.</li>
+        <li><strong>The timing recovery file</strong>, <code>TimingRecoveryUSD.json</code>, sits alongside the ledger and may contain entries still waiting to be saved. The same folder may contain database files such as <code>SlackPay.store-wal</code> and <code>SlackPay.store-shm</code>.</li>
+        <li><strong>Settings</strong> such as pay, work hours and browser selections are stored separately in local <code>UserDefaults</code>. If SlackPay cannot read your settings and you choose “Back Up and Reset Settings”, it saves a copy of the original settings in <code>SlackPay-Settings-Backups/</code>.</li>
       </ul>
 
-      <h2>3. Browser Automation Permission (AppleEvents)</h2>
+      <h2>3. Optional browser automation permission</h2>
       <p>
-        Only if you explicitly configure website domain rules (Pro feature), macOS will ask for Automation permission for supported browsers (Safari, Google Chrome, Arc, Microsoft Edge, Brave).
+        Both Free and Pro support website rules. You can select a browser and request macOS Automation permission during setup or in Settings.
+        SlackPay supports Safari, Google Chrome, Arc, Microsoft Edge and Brave. If you deny permission, website rules cannot match in that browser. App rules still work.
       </p>
       <ul>
-        <li>SlackPay reads only the <strong>domain</strong> of the active foreground browser tab locally to match against your user-defined rules.</li>
-        <li>Full browsing history, page contents, and URLs are never transmitted over the network or shared with any server.</li>
-        <li>You can revoke this permission at any time in <code>System Settings → Privacy &amp; Security → Automation</code>.</li>
+        <li>When a website rule is active and a browser you have enabled and authorized is in the foreground, SlackPay uses AppleScript to read the active tab’s <strong>full URL</strong>. This may include a path and query parameters.</li>
+        <li>SlackPay extracts the domain and matches it against your rules locally. It temporarily caches the result in memory so it can reuse it for the same browser within 2 seconds. It does not write the full URL to the ledger or timing recovery file. It does not read page contents, forms or your browsing history list.</li>
+        <li>You can turn off monitoring for a browser in SlackPay Settings. To also revoke permission in macOS, go to System Settings → Privacy &amp; Security → Automation and turn off SlackPay’s access to that browser.</li>
       </ul>
 
-      <h2>4. In-App Purchases</h2>
+      <h2>4. In-app purchases and Apple</h2>
       <p>
-        All purchases and purchase restorations are handled directly by Apple via <strong>StoreKit 2</strong>. SlackPay never accesses or stores your payment details.
+        Apple handles payments through the App Store. SlackPay uses StoreKit for Pro purchases and restores. It sends a randomly generated order identifier to Apple at checkout and saves transaction identifiers, purchase and refund status and related details in local preferences to reconcile orders.
+        “Restore Purchases” can restore eligible Pro access. It cannot recover your local ledger, rules or settings. Deleting local data does not erase Apple’s transaction records.
       </p>
 
-      <h2>5. Data Deletion</h2>
-      <p>
-        Because all data resides exclusively on your device, you can remove rules inside the app or delete all data at any time by uninstalling SlackPay and removing its local Application Support directory.
-      </p>
+      <h2>5. How do you delete local data?</h2>
+      <ul>
+        <li>Deleting a rule in SlackPay Settings stops future matches for that rule. Existing ledger entries remain. Uninstalling SlackPay may also leave data behind.</li>
+        <li>To remove all rules and ledger entries on this Mac, first confirm that tracked time has been saved to the ledger, then quit SlackPay normally. <strong>If you see a save or recovery error, keep the original files and resolve the error first</strong> to avoid losing pending entries.</li>
+        <li>Once you are sure you no longer need these records, remove only the <code>SlackPay-Local/</code> folder described above and its contents from SlackPay’s sandbox. Do not delete the entire <code>Application Support</code> folder.</li>
+        <li>Manage local preferences, settings backups, exported posters and other backup copies separately.</li>
+      </ul>
 
-      <h2>6. Contact</h2>
+      <h2>6. Privacy questions</h2>
       <p>
-        If you have any questions about this Privacy Policy, please open an issue on
-        <a href="https://github.com/lijason1121/lijason1121.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>
-        or visit the <a href="./support.html">Support Page</a>.
+        Visit the <a href="./support.html">Support page</a> or ask questions on <a href="https://github.com/milanoforever/milanoforever.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+        <strong>Posts are public.</strong> Please leave out pay details, URLs, ledgers, transaction receipts and screenshots containing personal information.
       </p>
     </article>
 
