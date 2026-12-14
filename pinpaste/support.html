@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PinPaste · 技术支持 / Support</title>
+  <link rel="stylesheet" href="../apps.css">
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="./privacy.html">← 隐私政策 / <span lang="en">Privacy Policy</span></a>
+      <a href="#feedback">反馈 / <span lang="en">Feedback</span> ↓</a>
+    </nav>
+    <article>
+      <span class="platform">macOS 14+</span>
+      <h1><span lang="en">PinPaste</span><span class="separator"> · </span><span>技术支持 / <span lang="en">Support</span></span></h1>
+      <p>从菜单栏打开 PinPaste，或按默认快捷键 ⌃⇧V。点面板齿轮或菜单栏中的「设置…」可查看记录状态和管理历史。</p>
+      <p lang="en">Open PinPaste from the menu bar or press Control–Shift–V by default. Use the gear in the panel or Settings in the menu bar to check recording status and manage history.</p>
+      <section>
+        <h2>如何控制记录？ / <span lang="en">How do I control recording?</span></h2>
+        <p>首次使用或升级后没有已保存选择时，可在设置中选择「开启记录」「拒绝记录」或「稍后决定」。未开启时不会自动采集，以后仍可在设置中开启。开启后，本机会保存符合条件的新纯文本，可能包含来源应用标识和名称。</p>
+        <p lang="en">If you have no saved choice on first use or after an upgrade, choose Enable Recording, Decline or Decide Later in settings. There is no automatic collection until you opt in. You can opt in later. Eligible new plain text is saved locally and may include the source app’s identifier and name.</p>
+        <p>在菜单栏、面板或设置中点「暂停记录」即可停止采集，已有数据保留。重启后仍会暂停。点「恢复记录」后请重新复制，期间的内容不会补录。</p>
+        <p lang="en">Choose Pause Recording in the menu bar, panel or settings. Existing data stays available and recording remains paused across restarts. Choose Resume Recording and copy again. Copies made during the pause are skipped.</p>
+      </section>
+      <section>
+        <h2>为什么没有新历史？ / <span lang="en">Why is history missing new items?</span></h2>
+        <p>先确认显示「记录中」。若显示「系统访问受阻」，请查看当前 macOS 版本提供的剪贴板访问选项，允许 PinPaste 访问后再试。若关闭过授权提示，可点「重试访问剪贴板」，再复制一段新的非敏感纯文本并按系统提示操作。重试不会解除主动暂停，也不会补录旧内容。</p>
+        <p lang="en">Check for Recording. If system access is blocked, check the clipboard controls available in your version of macOS and allow PinPaste to read the clipboard. If you dismissed a prompt, choose Retry Clipboard Access, copy fresh non-sensitive plain text and follow any system prompt. Retry cannot override a manual pause or recover previous copies.</p>
+        <p>文件、图片、纯空白、超过 512,000 字节的 UTF-8 文本、应用自身回填和带保密、临时或自动生成标记的内容会被跳过。过滤依赖标记，敏感文本未正确标记时仍可能被保存。</p>
+        <p lang="en">PinPaste skips files, images, whitespace-only text, text larger than 512,000 UTF-8 bytes, its own copies and items marked as concealed, transient or automatically generated. Filtering relies on tags, so incorrectly marked sensitive text may still be saved.</p>
+      </section>
+      <section>
+        <h2>怎样粘贴词条？ / <span lang="en">How do I paste a snippet?</span></h2>
+        <p>拒绝或暂停记录后也能新建、编辑和搜索词条。搜索时以分号（;）开头可只查词库。选中词条按回车复制，再在目标应用按 ⌘V 手动粘贴。</p>
+        <p lang="en">You can create, edit and search snippets even if you decline or pause recording. Start a search with a semicolon (;) to search snippets only. Select a snippet, press Return to copy it, then press Command–V in the destination app to paste.</p>
+      </section>
+      <section>
+        <h2>怎样清除数据？ / <span lang="en">How do I clear data?</span></h2>
+        <p>历史默认保留 100 条，设置中可调至 20–500 条，调低会立即裁剪最旧的超额记录。点「清除历史」再点「确认清除」，词库不受影响。删除词条需在词条菜单中单独确认。清除应用内数据不会删除备份文件。</p>
+        <p lang="en">History defaults to 100 items. Set a limit of 20–500 in settings. Lowering it immediately removes the oldest excess items. Choose Clear History and confirm. Snippets are unaffected. Confirm snippet deletion separately in the snippet menu. Clearing app data leaves backup files intact.</p>
+      </section>
+      <section>
+        <h2>如何备份和导入？ / <span lang="en">How do I back up and import?</span></h2>
+        <p>在设置中选「导出 JSON 备份」。文件包含全部历史和词库，<strong>未加密</strong>。请保存在可信位置，留意存储服务的同步设置，不再需要时自行删除。「导入 JSON 备份」会先合并历史，再合并词库，可能只成功导入历史。历史仍受条数上限限制。</p>
+        <p lang="en">Choose Export JSON Backup in settings. The <strong>unencrypted</strong> file contains all history and snippets. Choose a trusted location, check its sync settings and delete the file yourself when no longer needed. Import JSON Backup merges history first, then snippets. Only history may succeed. The history limit still applies.</p>
+      </section>
+      <section id="feedback">
+        <h2>问题反馈 / <span lang="en">Report a problem</span></h2>
+        <p>请登录 GitHub，新建 Issue 并在标题注明 PinPaste。只提供脱敏复现步骤、应用和 macOS 版本。反馈公开可见，请勿附上剪贴板内容、词条、备份或含隐私的截图。</p>
+        <p lang="en">Sign in to GitHub and open an issue with PinPaste in the title. Share only sanitized steps to reproduce and your app and macOS versions. Issues are public. Leave out clipboard contents, snippets, backups and screenshots containing private information.</p>
+        <p><a href="https://github.com/milanoforever/milanoforever.github.io/issues">公开反馈 / <span lang="en">GitHub Issues</span> →</a></p>
+      </section>
+    </article>
+  </main>
+  <footer>© 2026 PinPaste</footer>
+</body>
+</html>
