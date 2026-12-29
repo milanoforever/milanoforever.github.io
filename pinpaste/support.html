@@ -13,10 +13,10 @@
       <a href="#feedback">反馈 / <span lang="en">Feedback</span> ↓</a>
     </nav>
     <article>
-      <span class="platform">macOS 14+</span>
+      <span class="platform">macOS 15+</span>
       <h1><span lang="en">PinPaste</span><span class="separator"> · </span><span>技术支持 / <span lang="en">Support</span></span></h1>
       <p>从菜单栏打开 PinPaste，或按默认快捷键 ⌃⇧V。点面板齿轮或菜单栏中的「设置…」可查看记录状态和管理历史。</p>
-      <p lang="en">Open PinPaste from the menu bar or press Control–Shift–V by default. Use the gear in the panel or Settings in the menu bar to check recording status and manage history.</p>
+      <p lang="en">Open PinPaste from the menu bar or press Control–Shift–V by default. Click the gear in the panel or choose Settings… from the menu bar to check recording status and manage history.</p>
       <section>
         <h2>如何控制记录？ / <span lang="en">How do I control recording?</span></h2>
         <p>首次使用或升级后没有已保存选择时，可在设置中选择「开启记录」或「拒绝记录」。PinPaste 会记住你的选择。「稍后决定」只会关闭设置，状态仍为「尚未选择 · 未记录」。若未另作选择，PinPaste 会在下次启动时再次提示。未开启时不会自动采集，以后仍可在设置中开启。开启后，本机会保存符合条件的新纯文本，可能包含来源应用标识和名称。</p>
@@ -27,7 +27,7 @@
       <section>
         <h2>为什么没有新历史？ / <span lang="en">Why is history missing new items?</span></h2>
         <p>先确认显示「记录中」。若显示「系统访问受阻」，请查看当前 macOS 版本提供的剪贴板访问选项，允许 PinPaste 访问后再试。若关闭过授权提示，可点「重试访问剪贴板」，再复制一段新的非敏感纯文本并按系统提示操作。重试不会解除主动暂停，也不会补录旧内容。</p>
-        <p lang="en">Check for Recording. If system access is blocked, check the clipboard controls available in your version of macOS and allow PinPaste to read the clipboard. If you dismissed a prompt, choose Retry Clipboard Access, copy fresh non-sensitive plain text and follow any system prompt. Retry cannot override a manual pause or recover previous copies.</p>
+        <p lang="en">Check for Recording. If you see Access blocked, check the clipboard controls available in your version of macOS and allow PinPaste to read the clipboard. If you dismissed a prompt, choose Retry Clipboard Access, copy fresh non-sensitive plain text and follow any system prompt. Retry cannot override a manual pause or recover previous copies.</p>
         <p>文件、图片、纯空白、超过 512,000 字节的 UTF-8 文本、应用自身回填和带保密、临时或自动生成标记的内容会被跳过。过滤依赖标记，敏感文本未正确标记时仍可能被保存。</p>
         <p lang="en">PinPaste skips files, images, whitespace-only text, text larger than 512,000 UTF-8 bytes, its own copies and items marked as concealed, transient or automatically generated. Filtering relies on tags, so incorrectly marked sensitive text may still be saved.</p>
       </section>
@@ -37,14 +37,23 @@
         <p lang="en">You can create, edit and search snippets even if you decline or pause recording. Start a search with a semicolon (;) to search snippets only. Select a snippet, press Return to copy it, then press Command–V in the destination app to paste.</p>
       </section>
       <section>
-        <h2>怎样清除数据？ / <span lang="en">How do I clear data?</span></h2>
-        <p>历史默认保留 100 条，设置中可调至 20–500 条，调低会立即裁剪最旧的超额记录。点「清除历史」再点「确认清除」，词库不受影响。删除词条需在词条菜单中单独确认。清除应用内数据不会删除备份文件。</p>
-        <p lang="en">History defaults to 100 items. Set a limit of 20–500 in settings. Lowering it immediately removes the oldest excess items. Choose Clear History and confirm. Snippets are unaffected. Confirm snippet deletion separately in the snippet menu. Clearing app data leaves backup files intact.</p>
+        <h2>怎样调整上限或清除历史？ / <span lang="en">How do I change the history limit or clear history?</span></h2>
+        <p>历史默认保留最近 50 条。在「设置」的「历史记录」中，可将「保留条数上限」调至 20–200 条。调低上限会立即删除超出的最旧记录。要清空历史，点「清除历史」再点「确认清除」。词库和已导出的备份不受影响。</p>
+        <p lang="en">PinPaste keeps the latest 50 history items by default. In Settings under Clipboard History, set History limit to 20–200 items. Lowering the limit immediately deletes excess items, oldest first. To clear history, choose Clear History, then Clear All. Snippets and exported backups stay intact.</p>
+      </section>
+      <section>
+        <h2>词库满了怎么办？ / <span lang="en">What if my snippet library is full?</span></h2>
+        <p>词库最多保存 200 条。导入只填补空位，不会覆盖或删除已有词条。词库满时，点不需要的词条旁的「…」，选「删除」再点「确认删除」。腾出空位后即可新建或导入词条。</p>
+        <p lang="en">The library holds up to 200 snippets. Imports only fill empty slots and leave existing snippets intact. If the library is full, click the ellipsis next to an unused snippet, choose Delete, then confirm with Delete Snippet. You can then add or import more snippets.</p>
       </section>
       <section>
         <h2>如何备份和导入？ / <span lang="en">How do I back up and import?</span></h2>
-        <p>在设置中选「导出 JSON 备份」。文件包含全部历史和词库，<strong>未加密</strong>。请保存在可信位置，留意存储服务的同步设置，不再需要时自行删除。「导入 JSON 备份」会先合并历史，再合并词库，可能只成功导入历史。历史仍受条数上限限制。</p>
-        <p lang="en">Choose Export JSON Backup in settings. The <strong>unencrypted</strong> file contains all history and snippets. Choose a trusted location, check its sync settings and delete the file yourself when no longer needed. Import JSON Backup merges history first, then snippets. Only history may succeed. The history limit still applies.</p>
+        <p>在「设置」的「备份」中选「导出 JSON 备份」。文件包含全部历史和词库，<strong>未加密</strong>。请保存在可信位置，留意存储服务的同步设置，不再需要时自行删除。</p>
+        <p lang="en">In Settings under Backup, choose Export JSON Backup. The <strong>unencrypted</strong> file contains all history and snippets. Choose a trusted location, check its sync settings and delete the file yourself when no longer needed.</p>
+        <p>「导入 JSON 备份」会先合并历史，再合并词库。若词库导入失败，已合并的历史仍会保留。重试前请检查历史上限。即使重复导入同一备份，也可能继续删除本机最旧的记录。正文相同的记录，时间或来源可能不同。</p>
+        <p lang="en">Import JSON Backup merges history first, then snippets. If the snippet import fails, the changes to history are saved. Check your history limit before trying again. Even importing the same backup again can delete more of your oldest local items. Items with matching text may have different dates or sources.</p>
+        <p>如果合并会删除本机记录，且备份中找不到其中某条记录的正文，PinPaste 会请你确认。此时，若备份含词条，可选「仅导入词库」保留本机历史。选「删除并导入」则会删除提示中的记录并合并历史。</p>
+        <p lang="en">PinPaste asks for confirmation if any local items it would delete have no matching text in the backup. If the backup contains snippets, choose Import Snippets Only in that dialog to keep your local history unchanged. Delete and Import removes the indicated items and merges history.</p>
       </section>
       <section id="feedback">
         <h2>问题反馈 / <span lang="en">Report a problem</span></h2>

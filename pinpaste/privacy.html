@@ -13,9 +13,9 @@
       <a href="./support.html">技术支持 / <span lang="en">Support</span> →</a>
     </nav>
     <article id="chinese">
-      <span class="platform">简体中文 · macOS 14+</span>
+      <span class="platform">简体中文 · macOS 15+</span>
       <h1>PinPaste 隐私政策</h1>
-      <p class="meta">更新于 <time datetime="2026-12-14">2026-12-14</time></p>
+      <p class="meta">更新于 <time datetime="2026-12-30">2026-12-30</time></p>
       <p>PinPaste 是免费的 macOS 菜单栏工具。历史记录、词库、偏好设置和检索都在本机处理。应用可离线使用，不向开发者上传这些数据，也不含广告或遥测。</p>
       <section>
         <h2>何时开始记录？</h2>
@@ -26,12 +26,13 @@
       <section>
         <h2>如何暂停和删除？</h2>
         <p>在菜单栏、面板或设置中选择「暂停记录」即可停止后续采集。暂停不会清除已有数据，重启后仍会暂停。选择「恢复记录」或重新获得系统访问权限后，不会补录停用期间的内容。</p>
-        <p>历史默认保留最近 100 条，可在设置中调整到 20–500 条。调低上限会立即删除超出的最旧记录。选择「清除历史」并确认，仅清空历史。</p>
-        <p>词库由你单独管理，保存词条正文、标题、缩写、分组、置顶状态、时间和使用次数。可在词条菜单中编辑或确认删除。选择历史或词条复制会将文本写入系统剪贴板。</p>
+        <p>历史默认保留最近 50 条，可在「设置」的「历史记录」中将上限调整为 20–200 条。调低上限会立即删除超出的最旧记录。点「清除历史」再点「确认清除」，不会删除词条或已导出的备份。</p>
+        <p>词库最多保存 200 条，包含词条正文、标题、缩写、分组、置顶状态、时间和使用次数。可在词条菜单中编辑或确认删除。词库满时，请先删除不需要的词条。导入只填补空位，不会覆盖或删除已有词条。复制历史记录或词条会将文本写入系统剪贴板。</p>
       </section>
       <section>
         <h2>备份与外部服务</h2>
         <p>手动导出的备份是<strong>未加密的 JSON 文件</strong>，包含全部历史和词库。请妥善保管。你选择的存储位置可能由其他服务同步。清除应用内数据不会删除导出的文件，需自行删除。</p>
+        <p>导入时先合并历史，再合并词库。即使词库导入失败，已合并的历史仍会保留。历史受条数上限限制，重复导入同一备份也可能继续删除本机最旧的记录。若出现删除确认且备份中有词条，可选「仅导入词库」保留本机历史。</p>
         <p>点击隐私政策或技术支持链接会在浏览器中打开 GitHub Pages。应用不会把剪贴板内容附在链接中。反馈需登录 GitHub，Issues 公开可见，切勿附上剪贴板内容或备份。访问网页或提交反馈时适用相应服务的隐私政策。</p>
         <p><a href="./support.html">隐私问题与技术支持 →</a></p>
       </section>
@@ -41,9 +42,9 @@
       <a href="./support.html" lang="en">Support →</a>
     </nav>
     <article id="english" lang="en">
-      <span class="platform">English · macOS 14+</span>
+      <span class="platform">English · macOS 15+</span>
       <h1>PinPaste Privacy Policy</h1>
-      <p class="meta">Updated <time datetime="2026-12-14">December 14, 2026</time></p>
+      <p class="meta">Updated <time datetime="2026-12-30">December 30, 2026</time></p>
       <p>PinPaste is a free macOS menu bar app. It handles history, snippets, preferences and searches locally on your Mac. It works offline, does not upload this data to the developer and includes no ads or telemetry.</p>
       <section>
         <h2>When does recording start?</h2>
@@ -54,12 +55,13 @@
       <section>
         <h2>How do I stop recording or delete data?</h2>
         <p>In the menu bar or settings, choose Pause Recording to stop collection and Resume Recording to start again. In the panel, the buttons are labeled Pause and Resume. Existing data stays in place and recording remains paused across restarts. Resuming recording or regaining system access does not collect copies made while recording was off.</p>
-        <p>History keeps the latest 100 items by default. You can set the limit to 20–500 in settings. Reducing it immediately removes the oldest excess items. Choose Clear History and confirm to clear history only.</p>
-        <p>You manage snippets separately. They include text, titles, abbreviations, groups, pin status, timestamps and use counts. Use a snippet’s menu to edit it or confirm deletion. Copying a history item or snippet puts the text on the system clipboard.</p>
+        <p>PinPaste keeps the latest 50 history items by default. In Settings under Clipboard History, you can set the limit to 20–200 items. Lowering the limit immediately deletes excess items, oldest first. Choosing Clear History and then Clear All leaves snippets and exported backups intact.</p>
+        <p>The library holds up to 200 snippets, including their text, titles, abbreviations, groups, pin status, timestamps and use counts. Use a snippet’s menu to edit it or confirm deletion. If the library is full, delete unused snippets first. Imports only fill empty slots and never overwrite or delete existing snippets. Copying a history item or snippet puts the text on the system clipboard.</p>
       </section>
       <section>
         <h2>Backups and external services</h2>
         <p>Manual exports are <strong>unencrypted JSON files</strong> containing all history and snippets. Keep them safe. Other services may sync the location you select. Clearing data in the app leaves exported files in place. Delete them separately.</p>
+        <p>PinPaste merges history first, then snippets. If the snippet import fails, PinPaste keeps the changes to your history. The history limit applies, so even importing the same backup again can delete more of your oldest local items. If PinPaste asks you to confirm deletion and the backup contains snippets, choose Import Snippets Only to keep your local history unchanged.</p>
         <p>Privacy and support links open GitHub Pages in your browser. PinPaste does not attach clipboard content to the links. Feedback requires signing in to GitHub. Issues are public. Never include clipboard contents or backups. The respective services’ privacy policies apply when you visit their pages or submit feedback.</p>
         <p><a href="./support.html">Privacy questions and support →</a></p>
       </section>
